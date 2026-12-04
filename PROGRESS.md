@@ -6,7 +6,7 @@ Mode: eksekusi inline. Berhenti kapan saja, lanjut dari baris terakhir.
 ## Rulings (keputusan di luar rencana)
 
 - Ruling: Tidak ada file plan/spec terpisah; percakapan jadi spesifikasi — biaya kalau salah: ambigu saat resume.
-- Ruling: Tidak pakai git worktree / commit per tugas; repo `app/` masih tanpa commit, user minta dikerjakan sekarang — biaya: sulit bisect. **Repo tetap tanpa git atas permintaan user (4 Des 2026), jadi tidak ada riwayat/rollback.**
+- Ruling: Tidak pakai git worktree / commit per tugas; repo `app/` masih tanpa commit, user minta dikerjakan sekarang — biaya: sulit bisect. **Diperbarui 4 Des 2026: user minta deploy ke GitHub lalu Vercel, jadi repo git dibuat di akar proyek (branch `main`) dan `app/.git` yang kosong tanpa commit dipindahkan ke luar proyek. Repo kini mencakup `app/`, `tests/`, `tools/`, dan dokumen; Vercel diarahkan ke Root Directory `app`.**
 - Ruling: TDD hanya untuk lapisan logika murni (tanggal/periode/format/escape) lewat file tes Node; UI diverifikasi lewat pemeriksaan DOM ter-script + checklist klik — biaya: regresi UI tak tertangkap otomatis.
 - Ruling: Review akhir oleh diri sendiri (tanpa subagent segar) jika token menipis; wajib dinyatakan di pesan akhir — biaya: blind spot penulis.
 - Ruling: Sumber kebenaran kategori dipindah ke `CATEGORIES`/`INCOME_CATEGORIES` tunggal di `js/app.js`; daftar di form/filter mengikuti dari sana — biaya: kategori tidak bisa diedit user (di luar scope).
