@@ -1,0 +1,94 @@
+# Catat Uang — Arah Desain
+
+Status: aktif. Setiap keputusan visual di bawah ini punya alasan. Kalau ada yang
+bertabrakan dengan kode, kodenya yang salah.
+
+## Pengguna dan konteks
+
+Pelajar/mahasiswa Indonesia. Pencatatan jajan harian: parkir, kopi, gorengan,
+bensin, pulsa. Uang tunai dan QRIS kecil. Sering mencatat di sela kegiatan, jadi
+satu ketukan harus langsung jalan. Tanpa akun, tanpa server, data tersimpan di
+perangkat.
+
+## Bahasa visual
+
+Kanvas abu hangat, kartu putih tanpa border, satu kartu emerald gelap sebagai
+titik fokus, satu aksen hijau, radius besar, angka tabular. Pemisahan objek lewat
+nada dan ruang, bukan garis.
+
+| Token | Nilai |
+|---|---|
+| Kanvas | `#EFEFEC` |
+| Permukaan | `#FFFFFF` |
+| Tinta (hero, teks utama) | `#1B1B1D` |
+| Tinta redup | `#555555` |
+| Tinta samar (label kecil, placeholder) | `#6B6B6B` |
+| Tinta sekunder di kartu hero | `#B4B4B4` |
+| Garis pemisah | `#E4E4E0` |
+| Track sakelar mati | `#949490` |
+| Aksen hijau (isi) | `#16A34A` |
+| Aksen hijau (teks) | `#146C38` |
+| Tint ikon | hijau `#16A34A`, oranye `#EA580C`, biru `#2563EB`, ungu `#7C3AED` |
+| Bahaya | `#DC2626` |
+| Radius | kartu 24, tile 20, chip 12, pill 9999, lingkaran 50% |
+| Bayangan | `0 1px 2px rgba(27,27,29,.05)` dan `0 8px 24px rgba(27,27,29,.10)` |
+
+## Enam elemen tanda tangan
+
+1. **Kartu hero emerald gelap** sebagai satu-satunya titik fokus. Bukan bidang
+   rata: gradient dari `#122A22` ke `#0A0D0C` dengan satu sumber cahaya hijau di
+   kanan atas, kolam teal di sudut bawah, dan kilau 1px di tepi atas. Angkanya
+   putih memudar ke mint, jadi menyatu dengan cahaya kartu. Glow dibatasi 20%
+   alpha supaya label 12px tetap 4,5:1 di titik paling terang. Tanpa tekstur
+   garis: pola garis hanya dipakai di isian bar chart, sebagai pembeda batang
+   dari kanvas.
+2. **Empat lingkaran Jajan Cepat di dalam hero.** Ide produk terbaik ini
+   mendapat rumah di layar pertama, dengan bahan kaca yang sama seperti kontrol
+   lain di atas hero.
+3. **Lingkaran putih = tab aktif** (pada bar gelap). **Lingkaran hijau = catat
+   transaksi.** Satu motif, dua arti. Lingkaran putih membungkus ikon saja;
+   label duduk di bawahnya dengan tinta putih. Lingkaran yang cukup lebar untuk
+   memuat label berhenti jadi lingkaran, dan yang cukup sempit membiarkan label
+   meluber ke bar gelap lalu hilang.
+4. **Progress bar tipis** yang selalu berpasangan dengan persentase dan satu
+   baris penjelas. Dipakai di batas harian, Bocor Halus, dan analitik kategori.
+5. **Tile ikon kategori:** kotak putih membulat, satu ikon bertinta.
+6. **Bar chart bergaris** di Analitik. Murni CSS, tanpa library grafik.
+
+## Aturan peran warna
+
+- **Putih = status aktif** di atas warna gelap atau abu.
+- **Hitam `#1B1B1D` = aksi utama** (Simpan, Hapus, Terapkan).
+- **Hijau = uang masuk dan tombol catat.** Tidak ada warna lain untuk arti.
+- **Empat tint ikon** hanya di tile 40px sebagai penanda kelompok kategori.
+  Alasan dibatasi empat: warna mengubah makna, ikon membedakan kategori detail.
+
+## Tipografi
+
+Plus Jakarta Sans. Alasan: dirancang di Jakarta, cocok untuk Bahasa Indonesia,
+dan angkanya geometris terbuka sehingga nominal mudah dibaca. Skala: 40/800
+angka hero, 20/700 judul halaman, 16/700 judul seksi, 15/600 baris, 13/500 isi,
+12/600 label. Semua nominal memakai `tabular-nums`.
+
+Label seksi memakai huruf normal, bukan huruf besar berjarak lebar.
+
+## Yang dilarang
+
+- Border 1px di setiap baris atau kartu.
+- Label huruf besar berlebihan.
+- Angka memakai font monospace.
+- Data contoh tersembunyi sebagai data nyata.
+- Klaim yang tidak bisa dibuktikan, misalnya "privat" atau "offline", kalau
+  kodenya belum benar-benar begitu.
+- Menimpa nominal preset Jajan Cepat tanpa izin pengguna.
+
+## Ikon dan font
+
+Material Symbols dan Plus Jakarta Sans di-host lokal di `app/fonts`, subset lewat
+`css/fonts.css`. Kalau menambah ikon baru, daftarkan di `text=` pada perintah
+subset di `README.md`, lalu jalankan ulang.
+
+## Angka
+
+Format `Rp 1.000.000`. Tanggal memakai zona waktu perangkat, bukan UTC. Label
+hari memakai bentuk manusiawi: "Hari ini", "Kemarin", "24 Mei".

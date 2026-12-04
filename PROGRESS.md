@@ -1,0 +1,118 @@
+# Ledger — Catat Uang redesign (inline execution)
+
+Plan source: percakapan (review antislop + arah persona A + gambar referensi + 3 gelombang).
+Mode: eksekusi inline. Berhenti kapan saja, lanjut dari baris terakhir.
+
+## Rulings (keputusan di luar rencana)
+
+- Ruling: Tidak ada file plan/spec terpisah; percakapan jadi spesifikasi — biaya kalau salah: ambigu saat resume.
+- Ruling: Tidak pakai git worktree / commit per tugas; repo `app/` masih tanpa commit, user minta dikerjakan sekarang — biaya: sulit bisect. **Repo tetap tanpa git atas permintaan user (4 Des 2026), jadi tidak ada riwayat/rollback.**
+- Ruling: TDD hanya untuk lapisan logika murni (tanggal/periode/format/escape) lewat file tes Node; UI diverifikasi lewat pemeriksaan DOM ter-script + checklist klik — biaya: regresi UI tak tertangkap otomatis.
+- Ruling: Review akhir oleh diri sendiri (tanpa subagent segar) jika token menipis; wajib dinyatakan di pesan akhir — biaya: blind spot penulis.
+- Ruling: Sumber kebenaran kategori dipindah ke `CATEGORIES`/`INCOME_CATEGORIES` tunggal di `js/app.js`; daftar di form/filter mengikuti dari sana — biaya: kategori tidak bisa diedit user (di luar scope).
+- Ruling: Ganti Tailwind CDN dengan CSS token milik sendiri; self-host font kalau jaringan tersedia — biaya: perlu tulis ulang semua class di 5 halaman.
+- Ruling: Reset menghapus transaksi + flag contoh; preset Jajan Cepat tetap (itu konfigurasi, bukan catatan) — biaya: preset lama masih ada setelah reset.
+- Ruling: Privasi jadi satu sakelar global yang menyembunyikan semua angka di semua halaman dan disimpan — biaya: kecil.
+- Ruling: Hero Beranda = "Hari ini" + progress batas harian opsional (sesuai persetujuan user) — biaya: kalau user ingin saldo, perlu tambah kartu.
+- Ruling: Nav = 4 tab + lingkaran hijau "catat" di tengah; tab aktif = lingkaran putih (sesuai persetujuan user).
+- Ruling: Daftar kosong pada Jajan Cepat berarti "user menghapus semua preset" dan harus bertahan; hanya kunci yang hilang yang memicu preset bawaan — biaya: `beranda.js`/`pengaturan.js` perlu state kosong yang benar-benar tampil.
+- Ruling: `CACHE` di `sw.js` diturunkan dari hash isi `ASSETS` lewat `tools/bump-cache.js`, bukan diketik manual — biaya: satu langkah tambahan sebelum unggah.
+- Ruling: Verifikasi UI otomatis dilakukan lewat `tests/ui-audit.test.js` (struktur, bukan render) — biaya: tata letak dan interaksi tetap harus dilihat mata.
+- Ruling: Hero tidak lagi memakai tekstur garis diagonal. Diganti gradient emerald gelap + glow terbatas 20% alpha, karena garis terlihat seperti tekstur murah dan menurunkan keterbacaan label — biaya: glow harus dijaga di bawah ambang kontras, dan tinta sekunder hero naik ke `#B4B4B4`.
+
+## Status
+
+- [x] DESIGN.md — 6 elemen tanda tangan, token warna, aturan peran warna, daftar larangan.
+- [x] css/style.css — token sendiri, tanpa Tailwind, 168 kelas, tanpa border 1px dekoratif.
+- [x] js/app.js — data + UI + tanggal + periode + privasi; logika murni bebas DOM.
+- [x] js/navigation.js — nav pill + FAB + registrasi SW + toast versi baru.
+- [x] index.html — hero "Hari ini", batas harian, Jajan Cepat, Bocor Halus, transaksi terakhir.
+- [x] tambah.html — satu layar, nominal 0, chip +5rb/+10rb/+50rb, tanggal opsional.
+- [x] riwayat.html — filter pill, filter kategori, grup tanggal, sheet edit, hapus + urungkan.
+- [x] analitik.html — periode hari ini/7 hari/bulan, bar chart CSS, Bocor Halus, per kategori.
+- [x] pengaturan.html — privasi, batas harian, Jajan Cepat, rekap, cadangan, reset, kartu pasang.
+- [x] manifest.json + sw.js + README.md — SW mem-precache 24 aset, `CACHE` = `catat-uang-59376ceb`.
+- [x] hapus js/storage.js — sudah tidak ada di `app/js`.
+- [x] tes logika murni (Node) — `tests/logic.test.js`, 26 lolos.
+- [x] verifikasi akhir — lihat bagian Verifikasi di bawah.
+
+## Verifikasi akhir (4 Des 2026)
+
+| Pemeriksaan | Perintah | Hasil |
+|---|---|---|
+| Logika murni | `node tests/logic.test.js` | 26 lolos, 0 gagal |
+| Struktur halaman + aset | `node tests/ui-audit.test.js` | 18 lolos, 0 gagal |
+| Kontras token warna | `node tools/check-contrast.js` | 32 lolos, 0 gagal |
+| Nama cache SW | `node tools/bump-cache.js --check` | mutakhir, 24 aset |
+
+Tes audit sudah diuji-negatif: menambah `getElementById('ghost-el')` dan
+`class="ghost-missing"` membuat dua pemeriksaan gagal, lalu hijau lagi setelah
+dikembalikan.
+
+## Verifikasi peramban (4 Des 2026)
+
+Chrome headless lewat CDP, viewport 390x844 @2x, data 10 transaksi disemai ke
+`localStorage`, kelima halaman dibuka dan diinteraksikan.
+
+| Yang diperiksa | Hasil |
+|---|---|
+| Error konsol / exception di 5 halaman | 0 |
+| Beranda: hero, batas 52%, 4 Jajan Cepat, Bocor Halus 48%, 5 baris terakhir | benar |
+| Tambah: 8 kategori, simpan 12.500 → tersimpan di `localStorage`, form reset | benar |
+| Riwayat: 11 baris, filter "Keluar" → 10, grup tanggal, sheet edit buka/tutup | benar |
+| Analitik: 7 batang (7 hari) dan 4 batang (bulan ini), 4 kategori | benar |
+| Pengaturan: 11 catatan, batas 50.000, 4 preset, sakelar privasi menyembunyikan semua angka | benar |
+| Jajan Cepat dikosongkan → "Belum ada…" bertahan setelah muat ulang | benar |
+| Service worker terdaftar, mengontrol halaman, cache `catat-uang-59376ceb` | benar |
+| Padding bawah vs nav tetap (108px vs 80px) di 5 halaman | aman |
+| Tinggi kartu kategori dalam satu baris | seragam |
+
+Dua cacat visual ditemukan di sini dan sudah diperbaiki:
+
+1. **Label tab aktif tidak terbaca.** `.nav-i.active` memakai satu lingkaran putih
+   untuk ikon + label. Lingkaran 50x49 tidak bisa memuat teks selebar "Beranda",
+   jadi label meluber ke luar lengkung dan berubah gelap di atas bar gelap.
+   Sekarang lingkaran 34x34 hanya di ikon (`padding-top/bottom: 0` menjaga tinggi
+   item tetap 50px, sama dengan tab lain), label jadi putih. Diukur di 5 halaman:
+   label selalu di dalam bar, tidak ada pergeseran tinggi.
+2. **Sakelar mati nyaris tak terlihat.** Track memakai `--line` (#E4E4E0) di kartu
+   putih: 1,27:1, di bawah ambang 3:1 untuk batas kontrol. Ditambah token
+   `--track` (#949490) = 3,04:1 terhadap kartu maupun knob putih. Pasangan
+   kontrasnya masuk `tools/check-contrast.js` supaya tidak diam-diam kembali.
+
+## Hero tanpa tekstur garis (4 Des 2026)
+
+Permintaan user: kartu hero hitam bergaris diagonal terlihat murah, minta diganti
+yang lebih menarik. Perubahan di `css/style.css`:
+
+- Token `--hatch` dihapus. `.hero` sekarang memakai `--hero-bg`: gradient
+  `#122A22` → `#0E1C17` → `#0A0D0C` dengan glow hijau di kanan atas (alpha 0,20)
+  dan kolam teal di sudut bawah (alpha 0,14), plus kilau `inset 0 1px` di tepi
+  atas untuk kesan bahan.
+- Angka hero memakai gradient putih → mint lewat `background-clip: text`, dengan
+  fallback putih polos di `@supports` kalau peramban tidak mendukung.
+- Kontrol di atas hero disamakan bahannya jadi kaca: `.quick-ic`, `.hero .seg`,
+  `.hero .btn-ghost` memakai `rgba(255,255,255,0.10)` + garis dalam 1px +
+  `backdrop-filter`. Sebelumnya seg berwarna `#E6E6E2` padat dan chip putih
+  penuh, sehingga terlihat seperti tempelan di atas gradient.
+- Tinta sekunder hero dipisah jadi `--hero-ink` (#B4B4B4). `#9A9A9A` yang lama
+  hanya mencapai **3,69:1** di puncak glow hijau (gagal 4,5:1); `#B4B4B4` dapat
+  **5,00:1** di titik terburuk dan 7,34:1 di stop terang. Empat pasangan kontras
+  hero ditambahkan ke pemeriksa (kini 32 pasangan).
+- Yang **tidak** diubah: isian bar chart masih bergaris halus. Kalau garis di
+  sana juga mengganggu, tinggal bilang — satu aturan di `.chart-bar`.
+
+Yang tidak terbukti dari pemeriksaan ini: perangkat asli, iOS Safari, Android
+Chrome, mode standalone hasil "Pasang", gestur sentuh, dan pembaca layar.
+
+## Catatan
+
+- Bug P0 yang wajib hilang: TypeError quick-log (`activeQuickItem` dipakai setelah di-null), reset yang menanam ulang data contoh, tanggal UTC, render `innerHTML` tanpa escape, `onclick` string interpolation, ekspor `encodeURI` yang terpotong `#`, modal yang bisa di-Tab walau tertutup. **Semua sudah tidak ada di kode saat ini**: quick-log tidak lagi menyimpan state antar-klik, `clearAllData()` hanya menghapus `K.tx` dan `K.demo`, semua tanggal lewat `toISO`/`parseISO` lokal, render memakai `esc()`, aksi memakai properti `onclick` bukan string, ekspor memakai `Blob` + `createObjectURL`, sheet tertutup `visibility:hidden` + `aria-hidden` sehingga keluar dari urutan Tab.
+- Bug yang ditemukan dan diperbaiki pada putaran ini: `readQuick()` mengembalikan `DEFAULT_QUICK` saat array kosong, sehingga menghapus preset terakhir memunculkan lagi keempatnya dan state kosong di Beranda/Data jadi kode mati. Sekarang fallback hanya untuk nilai yang bukan array; tes `quick list stays empty after the last preset is deleted` mengunci perilakunya.
+- Berkas dev scratch (`_direct.html`, `_measure.html`, `_probe.html`, `_seed.html`, `_shot.html`) sudah dihapus dari `app/` supaya tidak ikut terdeploy. `_seed.html` khususnya menanam data ke `localStorage`.
+- `harga_rumah.db` dihapus manual oleh user (bukan bagian proyek ini).
+- `stitch_catat_uang_offline_tracker/` tetap disimpan sebagai referensi desain; jangan ikut diunggah bersama `app/`.
+- Yang masih manual: perangkat asli (iOS Safari / Android Chrome), mode standalone
+  setelah "Pasang", gestur sentuh, dan pembaca layar. Render di Chromium 390px
+  sudah diperiksa dan bebas error konsol.
+- Ikon Material Symbols di-subset ke 45 glyph; 35 nama dipakai saat ini. Menambah nama ikon baru berarti menjalankan ulang subset sesuai `README.md`, kalau tidak glyph-nya kosong tanpa error.

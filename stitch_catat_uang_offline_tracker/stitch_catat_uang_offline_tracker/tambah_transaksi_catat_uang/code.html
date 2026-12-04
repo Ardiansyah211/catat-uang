@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#faf8ff;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "inverse-surface": "#283044", "on-tertiary": "#ffffff", "outline": "#707973", "surface-container-low": "#f2f3ff", "on-background": "#131b2e", "secondary-fixed": "#6ffbbe", "on-surface": "#131b2e", "on-tertiary-fixed": "#410006", "secondary-fixed-dim": "#4edea3", "surface-container-high": "#e2e7ff", "outline-variant": "#bfc9c2", "on-primary-container": "#81bea2", "error-container": "#ffdad6", "primary-container": "#0b4e38", "on-error-container": "#93000a", "secondary": "#006c49", "on-primary-fixed-variant": "#0f513a", "on-tertiary-fixed-variant": "#881d24", "tertiary-fixed": "#ffdad8", "inverse-primary": "#96d3b6", "surface-container-highest": "#dae2fd", "on-tertiary-container": "#ff9391", "tertiary": "#64000f", "on-secondary-fixed": "#002113", "primary": "#003625", "on-error": "#ffffff", "on-secondary": "#ffffff", "tertiary-container": "#841b22", "surface-variant": "#dae2fd", "surface-bright": "#faf8ff", "on-primary-fixed": "#002115", "background": "#faf8ff", "primary-fixed-dim": "#96d3b6", "secondary-container": "#6cf8bb", "on-surface-variant": "#404944", "error": "#ba1a1a", "on-secondary-container": "#00714d", "tertiary-fixed-dim": "#ffb3b0", "surface-tint": "#2d6951", "surface-container-lowest": "#ffffff", "on-secondary-fixed-variant": "#005236", "inverse-on-surface": "#eef0ff", "surface-dim": "#d2d9f4", "surface-container": "#eaedff", "on-primary": "#ffffff", "primary-fixed": "#b1f0d1", "surface": "#faf8ff" }, borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, spacing: { "gutter": "1rem", "space-xs": "0.25rem", "space-lg": "1.25rem", "margin": "1.25rem", "space-sm": "0.5rem", "space-md": "1rem", "space-xl": "1.75rem" }, fontFamily: { "headline-lg": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "headline-xl-mobile": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"] }, fontSize: { "headline-lg": ["28px", { "lineHeight": "36px", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }], "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "800" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "700" }], "headline-xl-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "800" }], "headline-lg-mobile": ["22px", { "lineHeight": "30px", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "label-sm": ["10px", { "lineHeight": "14px", "fontWeight": "700" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_4px_20px_-4px_rgba(15,23,42,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Kembali" class="w-11 h-11 -ml-2 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors active:scale-95" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface tracking-tight truncate">Tambah Transaksi</h1></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="flex flex-col relative w-full pt-16 bg-surface px-margin min-h-screen pb-safe"><div class="flex flex-col w-full pb-8">
+<!-- Segmented Type Selector -->
+<section class="w-full mb-space-lg">
+<div class="bg-surface-container-high p-1.5 rounded-full flex items-center justify-between shadow-inner">
+<button class="flex-1 py-3 rounded-full flex items-center justify-center gap-space-xs font-label-lg text-label-lg transition-all duration-200 bg-tertiary-container text-on-tertiary shadow-sm" id="btn-expense" onclick="setType('expense')" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+<span>Pengeluaran</span>
+</button>
+<button class="flex-1 py-3 rounded-full flex items-center justify-center gap-space-xs font-label-lg text-label-lg transition-all duration-200 text-on-surface-variant hover:text-on-surface" id="btn-income" onclick="setType('income')" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+<span>Pemasukan</span>
+</button>
+</div>
+</section>
+<!-- Big Amount Hero Input Display -->
+<section class="w-full bg-surface-container-lowest rounded-2xl p-space-lg mb-space-lg shadow-sm flex flex-col items-center justify-center relative overflow-hidden">
+<div class="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-secondary-fixed/20 blur-2xl pointer-events-none"></div>
+<div class="absolute -bottom-10 -left-10 w-28 h-28 rounded-full bg-surface-container-highest/40 blur-xl pointer-events-none"></div>
+<span class="font-label-md text-label-md text-on-surface-variant mb-1">Nominal Transaksi</span>
+<div class="flex items-baseline justify-center gap-1 my-2">
+<span class="font-headline-sm text-headline-sm text-on-surface-variant select-none">Rp</span>
+<span class="font-headline-xl-mobile text-headline-xl-mobile text-on-surface tracking-tight font-extrabold select-none" id="amount-display">45.000</span>
+<span class="inline-block w-0.5 h-7 bg-primary animate-pulse ml-0.5 rounded-full"></span>
+</div>
+<!-- Quick Add Nominal Chips -->
+<div class="w-full flex items-center justify-center gap-2 mt-space-md flex-wrap">
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-low text-secondary font-label-md text-label-md active:scale-95 transition-transform hover:bg-surface-container" onclick="addAmount(10000)" type="button">
+        +10rb
+      </button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-low text-secondary font-label-md text-label-md active:scale-95 transition-transform hover:bg-surface-container" onclick="addAmount(50000)" type="button">
+        +50rb
+      </button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-low text-secondary font-label-md text-label-md active:scale-95 transition-transform hover:bg-surface-container" onclick="addAmount(100000)" type="button">
+        +100rb
+      </button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-low text-secondary font-label-md text-label-md active:scale-95 transition-transform hover:bg-surface-container" onclick="addAmount(500000)" type="button">
+        +500rb
+      </button>
+<button aria-label="Hapus nominal" class="p-1.5 rounded-full bg-surface-container-low text-on-surface-variant active:scale-95 transition-transform hover:bg-surface-container" onclick="resetAmount()" type="button">
+<span class="material-symbols-outlined text-[16px]">backspace</span>
+</button>
+</div>
+</section>
+<!-- Interactive Category Grid -->
+<section class="w-full mb-space-lg">
+<div class="flex items-center justify-between mb-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Kategori</h2>
+<span class="font-label-md text-label-md text-secondary font-medium" id="selected-category-name">Makanan &amp; Minuman</span>
+</div>
+<div class="grid grid-cols-4 gap-3 bg-surface-container-lowest p-space-md rounded-2xl shadow-sm">
+<!-- 1: Makanan & Minuman (Active) -->
+<button class="category-btn flex flex-col items-center gap-1.5 p-2 rounded-xl bg-tertiary-fixed text-on-tertiary-fixed transition-all active:scale-95 group" onclick="selectCategory(this, 'Makanan &amp; Minuman')" type="button">
+<div class="w-12 h-12 rounded-2xl bg-tertiary-container text-on-tertiary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[24px]">restaurant</span>
+</div>
+<span class="font-label-sm text-label-sm text-center leading-tight line-clamp-1">Makanan</span>
+</button>
+<!-- 2: Transportasi -->
+<button class="category-btn flex flex-col items-center gap-1.5 p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-all active:scale-95" onclick="selectCategory(this, 'Transportasi')" type="button">
+<div class="w-12 h-12 rounded-2xl bg-surface-container-highest text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">directions_car</span>
+</div>
+<span class="font-label-sm text-label-sm text-center leading-tight line-clamp-1">Transport</span>
+</button>
+<!-- 3: Belanja -->
+<button class="category-btn flex flex-col items-center gap-1.5 p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-all active:scale-95" onclick="selectCategory(this, 'Belanja')" type="button">
+<div class="w-12 h-12 rounded-2xl bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">shopping_bag</span>
+</div>
+<span class="font-label-sm text-label-sm text-center leading-tight line-clamp-1">Belanja</span>
+</button>
+<!-- 4: Tagihan -->
+<button class="category-btn flex flex-col items-center gap-1.5 p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-all active:scale-95" onclick="selectCategory(this, 'Tagihan &amp; Utilitas')" type="button">
+<div class="w-12 h-12 rounded-2xl bg-surface-container text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">receipt_long</span>
+</div>
+<span class="font-label-sm text-label-sm text-center leading-tight line-clamp-1">Tagihan</span>
+</button>
+<!-- 5: Hiburan -->
+<button class="category-btn flex flex-col items-center gap-1.5 p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-all active:scale-95" onclick="selectCategory(this, 'Hiburan')" type="button">
+<div class="w-12 h-12 rounded-2xl bg-surface-variant text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">movie</span>
+</div>
+<span class="font-label-sm text-label-sm text-center leading-tight line-clamp-1">Hiburan</span>
+</button>
+<!-- 6: Kesehatan -->
+<button class="category-btn flex flex-col items-center gap-1.5 p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-all active:scale-95" onclick="selectCategory(this, 'Kesehatan')" type="button">
+<div class="w-12 h-12 rounded-2xl bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">medical_services</span>
+</div>
+<span class="font-label-sm text-label-sm text-center leading-tight line-clamp-1">Kesehatan</span>
+</button>
+<!-- 7: Pendidikan -->
+<button class="category-btn flex flex-col items-center gap-1.5 p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-all active:scale-95" onclick="selectCategory(this, 'Pendidikan')" type="button">
+<div class="w-12 h-12 rounded-2xl bg-surface-container-high text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">school</span>
+</div>
+<span class="font-label-sm text-label-sm text-center leading-tight line-clamp-1">Edukasi</span>
+</button>
+<!-- 8: Tambah Baru -->
+<button class="flex flex-col items-center gap-1.5 p-2 rounded-xl text-secondary hover:bg-surface-container-low transition-all active:scale-95" onclick="alert('Fitur pembuatan kategori kustom offline akan terbuka di pembaruan berikutnya!')" type="button">
+<div class="w-12 h-12 rounded-2xl bg-surface-container-low text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">add</span>
+</div>
+<span class="font-label-sm text-label-sm text-center leading-tight line-clamp-1">Baru</span>
+</button>
+</div>
+</section>
+<!-- Detail Inputs: Date & Note -->
+<section class="w-full flex flex-col gap-space-sm mb-space-lg">
+<!-- Date Picker Row -->
+<div class="w-full bg-surface-container-lowest rounded-2xl p-space-md flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tanggal Transaksi</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">Hari ini, 28 Apr 2025</span>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">edit_calendar</span>
+</button>
+</div>
+<!-- Note Input Field -->
+<div class="w-full bg-surface-container-lowest rounded-2xl p-space-md flex items-start gap-space-sm shadow-sm">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">edit_note</span>
+</div>
+<div class="flex-1 flex flex-col">
+<label class="font-label-sm text-label-sm text-on-surface-variant mb-0.5" for="tx-note">Catatan Tambahan (Opsional)</label>
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface outline-none placeholder:text-outline-variant py-0.5" id="tx-note" placeholder="Tulis catatan kecil..." type="text" value="Makan siang ayam geprek &amp; es teh"/>
+</div>
+</div>
+</section>
+<!-- Offline Trust Badge / Footer Info -->
+<div class="w-full flex items-center justify-center gap-space-xs text-on-surface-variant mb-space-lg px-2">
+<span class="material-symbols-outlined text-[16px] text-secondary">database</span>
+<p class="font-body-sm text-body-sm text-center">Tersimpan otomatis ke database SQLite lokal di perangkat Anda.</p>
+</div>
+<!-- Primary Action CTA -->
+<section class="w-full sticky bottom-4 z-20">
+<button class="w-full h-14 rounded-full bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-xl hover:bg-primary-container active:scale-[0.98] transition-all" id="submit-btn" onclick="handleSaveTransaction()" type="button">
+<span class="material-symbols-outlined text-[22px]">check_circle</span>
+<span>Simpan Transaksi Instan ✓</span>
+</button>
+</section>
+<!-- Interactive Script for Micro-Interactions -->
+<script>
+    let currentAmount = 45000;
+    let currentType = 'expense';
+
+    function formatRupiah(val) {
+      return new Intl.NumberFormat('id-ID').format(val);
+    }
+
+    function updateAmountUI() {
+      const display = document.getElementById('amount-display');
+      if (display) {
+        display.textContent = formatRupiah(currentAmount);
+      }
+    }
+
+    function addAmount(value) {
+      currentAmount += value;
+      updateAmountUI();
+    }
+
+    function resetAmount() {
+      currentAmount = 0;
+      updateAmountUI();
+    }
+
+    function setType(type) {
+      currentType = type;
+      const expenseBtn = document.getElementById('btn-expense');
+      const incomeBtn = document.getElementById('btn-income');
+
+      if (type === 'expense') {
+        expenseBtn.className = "flex-1 py-3 rounded-full flex items-center justify-center gap-space-xs font-label-lg text-label-lg transition-all duration-200 bg-tertiary-container text-on-tertiary shadow-sm";
+        incomeBtn.className = "flex-1 py-3 rounded-full flex items-center justify-center gap-space-xs font-label-lg text-label-lg transition-all duration-200 text-on-surface-variant hover:text-on-surface";
+      } else {
+        incomeBtn.className = "flex-1 py-3 rounded-full flex items-center justify-center gap-space-xs font-label-lg text-label-lg transition-all duration-200 bg-primary text-on-primary shadow-sm";
+        expenseBtn.className = "flex-1 py-3 rounded-full flex items-center justify-center gap-space-xs font-label-lg text-label-lg transition-all duration-200 text-on-surface-variant hover:text-on-surface";
+      }
+    }
+
+    function selectCategory(el, name) {
+      document.querySelectorAll('.category-btn').forEach(btn => {
+        btn.classList.remove('bg-tertiary-fixed', 'text-on-tertiary-fixed', 'bg-secondary-fixed', 'text-on-secondary-fixed');
+        btn.classList.add('text-on-surface-variant');
+      });
+
+      el.classList.remove('text-on-surface-variant');
+      el.classList.add('bg-secondary-fixed', 'text-on-secondary-fixed');
+
+      const catLabel = document.getElementById('selected-category-name');
+      if (catLabel) {
+        catLabel.textContent = name;
+      }
+    }
+
+    function handleSaveTransaction() {
+      const btn = document.getElementById('submit-btn');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">sync</span> Menyimpan ke SQLite...';
+      btn.classList.add('pointer-events-none', 'opacity-90');
+
+      setTimeout(() => {
+        btn.innerHTML = '<span class="material-symbols-outlined text-[22px]">done_all</span> Berhasil Tersimpan!';
+        btn.classList.remove('bg-primary');
+        btn.classList.add('bg-secondary');
+
+        setTimeout(() => {
+          if (window.history.length > 1) {
+            window.history.back();
+          } else {
+            btn.innerHTML = originalText;
+            btn.classList.remove('pointer-events-none', 'opacity-90', 'bg-secondary');
+            btn.classList.add('bg-primary');
+          }
+        }, 800);
+      }, 500);
+    }
+  </script>
+</div></main></body></html>

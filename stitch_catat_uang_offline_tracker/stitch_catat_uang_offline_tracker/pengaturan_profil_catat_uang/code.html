@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html lang="id" style=""><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#faf8ff;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "inverse-surface": "#283044", "on-tertiary": "#ffffff", "outline": "#707973", "surface-container-low": "#f2f3ff", "on-background": "#131b2e", "secondary-fixed": "#6ffbbe", "on-surface": "#131b2e", "on-tertiary-fixed": "#410006", "secondary-fixed-dim": "#4edea3", "surface-container-high": "#e2e7ff", "outline-variant": "#bfc9c2", "on-primary-container": "#81bea2", "error-container": "#ffdad6", "primary-container": "#0b4e38", "on-error-container": "#93000a", "secondary": "#006c49", "on-primary-fixed-variant": "#0f513a", "on-tertiary-fixed-variant": "#881d24", "tertiary-fixed": "#ffdad8", "inverse-primary": "#96d3b6", "surface-container-highest": "#dae2fd", "on-tertiary-container": "#ff9391", "tertiary": "#64000f", "on-secondary-fixed": "#002113", "primary": "#003625", "on-error": "#ffffff", "on-secondary": "#ffffff", "tertiary-container": "#841b22", "surface-variant": "#dae2fd", "surface-bright": "#faf8ff", "on-primary-fixed": "#002115", "background": "#faf8ff", "primary-fixed-dim": "#96d3b6", "secondary-container": "#6cf8bb", "on-surface-variant": "#404944", "error": "#ba1a1a", "on-secondary-container": "#00714d", "tertiary-fixed-dim": "#ffb3b0", "surface-tint": "#2d6951", "surface-container-lowest": "#ffffff", "on-secondary-fixed-variant": "#005236", "inverse-on-surface": "#eef0ff", "surface-dim": "#d2d9f4", "surface-container": "#eaedff", "on-primary": "#ffffff", "primary-fixed": "#b1f0d1", "surface": "#faf8ff" }, borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, spacing: { "gutter": "1rem", "space-xs": "0.25rem", "space-lg": "1.25rem", "margin": "1.25rem", "space-sm": "0.5rem", "space-md": "1rem", "space-xl": "1.75rem" }, fontFamily: { "headline-lg": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "headline-xl-mobile": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"] }, fontSize: { "headline-lg": ["28px", { "lineHeight": "36px", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }], "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "800" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "700" }], "headline-xl-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "800" }], "headline-lg-mobile": ["22px", { "lineHeight": "30px", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "label-sm": ["10px", { "lineHeight": "14px", "fontWeight": "700" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_4px_20px_-4px_rgba(15,23,42,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex flex-col justify-center min-w-0"><div class="flex items-center gap-2"><h1 class="font-headline-sm text-headline-sm text-primary font-bold tracking-tight whitespace-nowrap">Catat Uang</h1><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-fixed/40 text-on-secondary-fixed text-label-sm font-semibold shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>Offline</span></div></div><div class="flex items-center gap-space-xs"><a class="w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center text-primary transition-transform active:scale-95 shrink-0" data-path="pengaturan" href="#"><span class="material-symbols-outlined text-[20px]">account_circle</span></a></div></div></header><main class="flex flex-col relative w-full pt-16 pb-28 bg-surface px-margin min-h-screen"><div class="flex flex-col w-full gap-space-lg pb-10">
+<!-- Header View Title & Offline Guarantee -->
+<div class="flex flex-col gap-1 mt-2">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary font-bold tracking-tight">Pengaturan &amp; Data</h2>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed/50 text-on-secondary-fixed font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+        100% Offline • SQLite Lokal
+      </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Kendali penuh atas privasi, data dompet, dan profil offline Anda.</p>
+</div>
+<!-- User Profile Card -->
+<div class="w-full bg-surface-container-lowest rounded-2xl p-space-lg shadow-[0_6px_20px_-4px_rgba(15,23,42,0.05)] relative overflow-hidden">
+<div class="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-secondary-fixed/20 pointer-events-none blur-2xl"></div>
+<div class="flex flex-col items-center text-center relative z-10">
+<!-- Avatar with Edit Badge -->
+<div class="relative mb-3 group cursor-pointer" id="avatarPickerBtn">
+<div class="w-20 h-20 rounded-full p-1 bg-gradient-to-tr from-secondary to-secondary-fixed shadow-md">
+<img class="w-full h-full rounded-full object-cover" data-alt="Close-up warm lifestyle portrait of Ayesha Khan, a confident young Southeast Asian professional woman with a gentle friendly smile, soft natural studio lighting with calming emerald and muted sage tone background, sharp focus, elegant minimal aesthetics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkU_QrYNc7NwqfBzO_P75v1ur-xvEVsRhI-vfkwauC838pXV7uEzZLG0XwcmC6CNYh5XpHrxQlCgjhU1aozIwjfZv3oFXP1c4lOoPILqiuxY4CgWiHtM4MK4rRHXA-lxqlHEqvreKdFjXarMQbYVU8TnGV24f7tsUV8F5HUhAG7P7gViK34Wn08jji1-r2NMMasZ3n_7UmCsaALQLeUuLU5qbUxS4qSDMfvSE_8pKW"/>
+</div>
+<button aria-label="Ubah Foto Profil" class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-md transition-transform active:scale-90 hover:bg-primary" type="button">
+<span class="material-symbols-outlined text-[15px]">photo_camera</span>
+</button>
+</div>
+<!-- Identity & Status Badges -->
+<div class="flex items-center gap-2 mb-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Ayesha Khan</h3>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container text-primary font-label-sm text-label-sm">
+          Pengguna Mandiri
+        </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs mb-4">
+        Data akun dan preferensi tersimpan aman di penyimpanan internal HP
+      </p>
+<!-- Edit Action Pill Button -->
+<button class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-surface-container-low text-primary font-label-lg text-label-lg transition-colors active:bg-surface-container hover:bg-surface-container" id="editProfileBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+        Edit Info Profil
+      </button>
+<!-- Collapsible Profile Edit Form (Hidden by default) -->
+<div class="hidden w-full mt-4 pt-4 text-left" id="profileEditModal">
+<div class="bg-surface-container-low rounded-xl p-3.5 flex flex-col gap-2.5">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Ubah Nama Tampilan</label>
+<div class="flex gap-2">
+<input class="w-full bg-surface-container-lowest px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface focus:outline-none" id="inputProfileName" type="text" value="Ayesha Khan"/>
+<button class="px-4 py-2 bg-primary-container text-on-primary rounded-lg font-label-md text-label-md shrink-0" id="saveProfileBtn" type="button">Simpan</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Database & Backup Section -->
+<div class="w-full bg-surface-container-lowest rounded-2xl p-space-lg shadow-[0_6px_20px_-4px_rgba(15,23,42,0.05)] flex flex-col gap-space-md">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-2xl bg-secondary-fixed/40 text-on-secondary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">database</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Cadangan &amp; Sinkronisasi</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Penyimpanan mandiri tanpa perantara cloud</p>
+</div>
+</div>
+<span class="w-3 h-3 rounded-full bg-secondary mt-1" title="SQLite Siap Digunakan"></span>
+</div>
+<!-- Health Metrics Card -->
+<div class="w-full bg-surface-container-low rounded-xl p-3.5 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Status Database</span>
+<span class="font-label-lg text-label-lg text-primary font-bold mt-0.5">142 Transaksi • 240 KB</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-lowest text-secondary font-label-sm text-label-sm shadow-sm">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+        Integritas Baik
+      </div>
+</div>
+<!-- Quick Export Action Grid -->
+<div class="grid grid-cols-2 gap-gutter">
+<!-- Export CSV -->
+<button class="flex flex-col items-start p-3.5 rounded-xl bg-surface-container-low hover:bg-surface-container active:scale-[0.98] transition-all text-left" id="btnExportCsv" type="button">
+<div class="w-9 h-9 rounded-lg bg-surface-container-lowest text-primary flex items-center justify-center mb-2 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">table_chart</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Unduh CSV</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Format Excel &amp; Spreadsheet</span>
+</button>
+<!-- Export JSON -->
+<button class="flex flex-col items-start p-3.5 rounded-xl bg-surface-container-low hover:bg-surface-container active:scale-[0.98] transition-all text-left" id="btnExportJson" type="button">
+<div class="w-9 h-9 rounded-lg bg-surface-container-lowest text-primary flex items-center justify-center mb-2 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">data_object</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Unduh JSON</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Struktur Lengkap &amp; Kategori</span>
+</button>
+</div>
+<!-- Restore / Import Button -->
+<div class="pt-1">
+<input accept=".json,.csv" class="hidden" id="fileRestoreInput" type="file"/>
+<button class="w-full flex items-center justify-center gap-2 h-12 rounded-full bg-surface-container text-primary font-label-lg text-label-lg transition-transform active:scale-[0.99] hover:bg-surface-container-high" id="btnTriggerRestore" type="button">
+<span class="material-symbols-outlined text-[20px]">cloud_sync</span>
+        Pulihkan / Impor Cadangan
+      </button>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center mt-2 px-2">
+        Pindahkan data instan saat ganti HP dengan memilih berkas .json atau .csv Anda.
+      </p>
+</div>
+</div>
+<!-- Preferences & Local Security -->
+<div class="w-full bg-surface-container-lowest rounded-2xl p-space-lg shadow-[0_6px_20px_-4px_rgba(15,23,42,0.05)] flex flex-col gap-space-md">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary text-[22px]">tune</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Preferensi &amp; Keamanan</h3>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Currency Setting -->
+<div class="flex items-center justify-between py-1">
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">Format Mata Uang</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Tampilan desimal &amp; simbol uang</span>
+</div>
+<div class="inline-flex p-1 rounded-full bg-surface-container-low">
+<button class="px-3 py-1 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm font-bold shadow-sm" type="button">
+            IDR (Rp)
+          </button>
+<button class="px-3 py-1 rounded-full text-on-surface-variant font-label-sm text-label-sm" type="button">
+            USD ($)
+          </button>
+</div>
+</div>
+<!-- Biometric Toggle -->
+<div class="flex items-center justify-between py-1">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container-low text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">fingerprint</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">Kunci Biometrik</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sidik jari / Face Unlock saat buka aplikasi</span>
+</div>
+</div>
+<button aria-checked="true" class="toggle-btn w-12 h-7 rounded-full bg-primary-container relative p-0.5 transition-colors focus:outline-none" role="switch" type="button">
+<span class="block w-6 h-6 rounded-full bg-on-primary transform translate-x-5 transition-transform shadow"></span>
+</button>
+</div>
+<!-- Daily Reminder Toggle -->
+<div class="flex items-center justify-between py-1">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container-low text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">alarm</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">Pengingat Catat Harian</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Notifikasi lokal setiap 20:00 WIB</span>
+</div>
+</div>
+<button aria-checked="true" class="toggle-btn w-12 h-7 rounded-full bg-primary-container relative p-0.5 transition-colors focus:outline-none" role="switch" type="button">
+<span class="block w-6 h-6 rounded-full bg-on-primary transform translate-x-5 transition-transform shadow"></span>
+</button>
+</div>
+</div>
+</div>
+<!-- Danger Zone -->
+<div class="w-full bg-error-container/40 rounded-2xl p-space-lg flex flex-col gap-3">
+<div class="flex items-center gap-2 text-error">
+<span class="material-symbols-outlined text-[22px]">warning</span>
+<h3 class="font-headline-sm text-headline-sm font-bold">Zona Bahaya</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+      Aksi ini akan menghapus permanen 142 transaksi, profil lokal, dan riwayat mutasi dari database perangkat. Pastikan Anda sudah mengunduh cadangan JSON terlebih dahulu.
+    </p>
+<div class="pt-1">
+<button class="w-full h-12 rounded-full bg-error text-on-error font-label-lg text-label-lg transition-transform active:scale-[0.98] flex items-center justify-center gap-2" id="btnResetDatabase" type="button">
+<span class="material-symbols-outlined text-[20px]">delete_forever</span>
+        Kosongkan Database
+      </button>
+</div>
+</div>
+<!-- Privacy & Integrity Footer Note -->
+<div class="w-full text-center flex flex-col items-center gap-1.5 pt-2 pb-4">
+<div class="inline-flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">verified_user</span>
+<span class="font-label-sm text-label-sm font-semibold tracking-wide uppercase">Catat Uang v1.2.0 • Offline-First Engine</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Tanpa server eksternal • Nol pelacakan pihak ketiga</p>
+</div>
+</div>
+<!-- Interactive Toast Feedback Banner (Hidden) -->
+<div class="fixed top-20 left-1/2 transform -translate-x-1/2 z-50 bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-full font-label-md text-label-md shadow-xl flex items-center gap-2 pointer-events-none transition-all duration-300 opacity-0 -translate-y-2" id="feedbackToast">
+<span class="material-symbols-outlined text-[18px] text-secondary-fixed">check_circle</span>
+<span id="feedbackToastMessage">Data cadangan berhasil diunduh.</span>
+</div>
+<script>
+  (function() {
+    // Highlight the 5th tab (Pengaturan) on navigation bar
+    const navItems = document.querySelectorAll('nav a[data-path]');
+    navItems.forEach(el => {
+      if (el.getAttribute('data-path') === 'pengaturan') {
+        el.classList.add('text-primary', 'font-bold');
+        el.classList.remove('text-on-surface-variant');
+        const icon = el.querySelector('.material-symbols-outlined');
+        if (icon) {
+          icon.style.fontVariationSettings = "'FILL' 1";
+        }
+      } else {
+        el.classList.remove('text-primary', 'font-bold');
+        el.classList.add('text-on-surface-variant');
+        const icon = el.querySelector('.material-symbols-outlined');
+        if (icon) {
+          icon.style.fontVariationSettings = "'FILL' 0";
+        }
+      }
+    });
+
+    const toast = document.getElementById('feedbackToast');
+    const toastMsg = document.getElementById('feedbackToastMessage');
+    function showToast(message) {
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = message;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-2');
+      }, 2600);
+    }
+
+    // Export Handlers
+    const btnCsv = document.getElementById('btnExportCsv');
+    if (btnCsv) {
+      btnCsv.addEventListener('click', () => {
+        showToast('File "catat_uang_2025.csv" siap diunduh ke memori HP');
+      });
+    }
+
+    const btnJson = document.getElementById('btnExportJson');
+    if (btnJson) {
+      btnJson.addEventListener('click', () => {
+        showToast('Cadangan "backup_sqlite_ayesha.json" berhasil dibuat');
+      });
+    }
+
+    // Restore Handlers
+    const btnRestore = document.getElementById('btnTriggerRestore');
+    const fileInput = document.getElementById('fileRestoreInput');
+    if (btnRestore && fileInput) {
+      btnRestore.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files.length > 0) {
+          showToast('Database berhasil dipulihkan dari ' + e.target.files[0].name);
+        }
+      });
+    }
+
+    // Profile Toggle Edit
+    const editBtn = document.getElementById('editProfileBtn');
+    const profileEditModal = document.getElementById('profileEditModal');
+    const saveProfileBtn = document.getElementById('saveProfileBtn');
+    const inputProfileName = document.getElementById('inputProfileName');
+
+    if (editBtn && profileEditModal) {
+      editBtn.addEventListener('click', () => {
+        profileEditModal.classList.toggle('hidden');
+      });
+    }
+
+    if (saveProfileBtn && inputProfileName) {
+      saveProfileBtn.addEventListener('click', () => {
+        const val = inputProfileName.value.trim();
+        if (val) {
+          const profileHeading = document.querySelector('h3.font-headline-sm');
+          if (profileHeading) profileHeading.textContent = val;
+          profileEditModal.classList.add('hidden');
+          showToast('Nama profil offline diperbarui');
+        }
+      });
+    }
+
+    // Danger Zone Confirmation
+    const resetBtn = document.getElementById('btnResetDatabase');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        const confirmed = window.confirm('Peringatan: Seluruh 142 transaksi offline akan dikosongkan. Lanjutkan reset total?');
+        if (confirmed) {
+          showToast('Database berhasil direset ke setelan awal.');
+        }
+      });
+    }
+
+    // Generic Toggle Switch Interactions
+    const toggleBtns = document.querySelectorAll('.toggle-btn');
+    toggleBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isChecked = btn.getAttribute('aria-checked') === 'true';
+        const indicator = btn.querySelector('span');
+        if (isChecked) {
+          btn.setAttribute('aria-checked', 'false');
+          btn.classList.remove('bg-primary-container');
+          btn.classList.add('bg-outline-variant');
+          indicator.classList.remove('translate-x-5');
+          indicator.classList.add('translate-x-0');
+        } else {
+          btn.setAttribute('aria-checked', 'true');
+          btn.classList.remove('bg-outline-variant');
+          btn.classList.add('bg-primary-container');
+          indicator.classList.remove('translate-x-0');
+          indicator.classList.add('translate-x-5');
+        }
+      });
+    });
+  })();
+</script></main><div class="fixed bottom-0 w-full z-50 pb-safe pointer-events-none px-margin mb-3"><nav class="pointer-events-auto mx-auto max-w-md bg-surface-container-lowest/90 backdrop-blur-xl rounded-full shadow-[0_10px_30px_-5px_rgba(11,78,56,0.14)] px-space-sm py-space-xs flex items-center justify-around" data-active-classes="text-primary font-bold"><a class="flex flex-col items-center justify-center min-w-[52px] min-h-[48px] text-on-surface-variant transition-colors hover:text-primary" data-path="beranda" href="#"><span class="material-symbols-outlined text-[24px]">home</span><span class="font-label-sm text-label-sm mt-0.5">Beranda</span></a><a class="flex flex-col items-center justify-center min-w-[52px] min-h-[48px] text-on-surface-variant transition-colors hover:text-primary" data-path="analitik" href="#"><span class="material-symbols-outlined text-[24px]">bar_chart</span><span class="font-label-sm text-label-sm mt-0.5">Analitik</span></a><div class="relative -top-4 flex items-center justify-center"><a aria-label="Tambah Transaksi" class="flex items-center justify-center w-14 h-14 rounded-full bg-primary-container text-on-primary shadow-[0_12px_28px_-6px_rgba(11,78,56,0.38)] transition-transform active:scale-95 hover:bg-primary" data-path="tambah" href="#"><span class="material-symbols-outlined text-[28px]">add</span></a></div><a class="flex flex-col items-center justify-center min-w-[52px] min-h-[48px] text-on-surface-variant transition-colors hover:text-primary" data-path="riwayat" href="#"><span class="material-symbols-outlined text-[24px]">receipt_long</span><span class="font-label-sm text-label-sm mt-0.5">Riwayat</span></a><a class="flex flex-col items-center justify-center min-w-[52px] min-h-[48px] text-on-surface-variant transition-colors hover:text-primary" data-path="pengaturan" href="#"><span class="material-symbols-outlined text-[24px]">settings</span><span class="font-label-sm text-label-sm mt-0.5">Pengaturan</span></a></nav></div>
+</body></html>
