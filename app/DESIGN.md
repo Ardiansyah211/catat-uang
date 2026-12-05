@@ -41,7 +41,9 @@ nada dan ruang, bukan garis.
    putih memudar ke mint, jadi menyatu dengan cahaya kartu. Glow dibatasi 20%
    alpha supaya label 12px tetap 4,5:1 di titik paling terang. Tanpa tekstur
    garis: pola garis hanya dipakai di isian bar chart, sebagai pembeda batang
-   dari kanvas.
+   dari kanvas. Angka besarnya **sisa saldo** (saldo awal + masuk − keluar),
+   bukan total jajan hari ini; pecahannya duduk di tiga kolom kecil di bawah
+   (Saldo awal / Masuk / Keluar) supaya angka besar itu bisa diperiksa sendiri.
 2. **Empat lingkaran Jajan Cepat di dalam hero.** Ide produk terbaik ini
    mendapat rumah di layar pertama, dengan bahan kaca yang sama seperti kontrol
    lain di atas hero.

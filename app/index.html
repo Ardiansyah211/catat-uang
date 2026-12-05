@@ -31,13 +31,28 @@
     <main class="page">
       <section class="hero" aria-labelledby="hero-tag">
         <div class="row between">
-          <span class="hero-tag" id="hero-tag">Hari ini</span>
+          <span class="hero-tag" id="hero-tag">Sisa saldo</span>
           <span class="hero-tag" id="hero-date"></span>
         </div>
         <div class="hero-amount" id="hero-amount">Rp 0</div>
         <div class="hero-meta">
           <span id="hero-count">Belum ada catatan</span>
           <span id="hero-in"></span>
+        </div>
+
+        <div class="hero-split" id="hero-split">
+          <div id="hero-start-box" hidden>
+            <span class="k">Saldo awal</span>
+            <div class="v" id="hero-total-start">Rp 0</div>
+          </div>
+          <div>
+            <span class="k">Masuk</span>
+            <div class="v in" id="hero-total-in">Rp 0</div>
+          </div>
+          <div>
+            <span class="k">Keluar</span>
+            <div class="v" id="hero-total-out">Rp 0</div>
+          </div>
         </div>
 
         <div id="limit-box" class="mt3">

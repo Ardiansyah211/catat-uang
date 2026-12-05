@@ -21,11 +21,11 @@ terbuka dan berfungsi, tapi mode offline dan "pasang di layar utama" tidak aktif
 
 ```text
 app/
-├── index.html        Beranda: "Hari ini", batas harian, Jajan Cepat, Bocor Halus
+├── index.html        Beranda: sisa saldo, batas harian, Jajan Cepat, Bocor Halus
 ├── tambah.html       Catat transaksi: nominal, kategori, tanggal, catatan
 ├── riwayat.html      Daftar + filter, ketuk untuk ubah, hapus dengan urungkan
 ├── analitik.html     Periode (hari ini / 7 hari / bulan ini), grafik, per kategori
-├── pengaturan.html   Privasi, batas harian, Jajan Cepat, rekap, cadangan, reset
+├── pengaturan.html   Privasi, saldo awal, batas harian, Jajan Cepat, rekap, reset
 ├── css/style.css     Design token + seluruh komponen (tanpa framework)
 ├── css/fonts.css     @font-face lokal
 ├── fonts/            Plus Jakarta Sans + subset Material Symbols (45 ikon)
@@ -42,6 +42,9 @@ tools/check-contrast.js Pemeriksa kontras token warna
 
 ## Fitur
 
+- **Sisa saldo**: angka besar di Beranda adalah uang yang masih kamu pegang —
+  saldo awal + semua pemasukan − semua pengeluaran. Tambah 203rb lalu keluar
+  50rb, angkanya jadi 153rb. Saldo awal diatur di menu Data.
 - **Jajan Cepat**: empat tombol di Beranda yang mencatat sekali ketuk, lengkap
   dengan tombol urungkan di toast. Diedit di menu Data.
 - **Bocor Halus**: kategori pengeluaran terbesar beserta porsinya, 7 hari di

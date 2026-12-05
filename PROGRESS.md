@@ -13,7 +13,7 @@ Mode: eksekusi inline. Berhenti kapan saja, lanjut dari baris terakhir.
 - Ruling: Ganti Tailwind CDN dengan CSS token milik sendiri; self-host font kalau jaringan tersedia — biaya: perlu tulis ulang semua class di 5 halaman.
 - Ruling: Reset menghapus transaksi + flag contoh; preset Jajan Cepat tetap (itu konfigurasi, bukan catatan) — biaya: preset lama masih ada setelah reset.
 - Ruling: Privasi jadi satu sakelar global yang menyembunyikan semua angka di semua halaman dan disimpan — biaya: kecil.
-- Ruling: Hero Beranda = "Hari ini" + progress batas harian opsional (sesuai persetujuan user) — biaya: kalau user ingin saldo, perlu tambah kartu.
+- Ruling: Hero Beranda = "Hari ini" + progress batas harian opsional (sesuai persetujuan user) — biaya: kalau user ingin saldo, perlu tambah kartu. **Diganti 5 Des 2026: angka besar hero = sisa saldo (saldo awal + masuk − keluar), karena user mengira itu uang yang masih dipegang. Pengeluaran hari ini pindah ke baris kecil di bawah angka.**
 - Ruling: Nav = 4 tab + lingkaran hijau "catat" di tengah; tab aktif = lingkaran putih (sesuai persetujuan user).
 - Ruling: Daftar kosong pada Jajan Cepat berarti "user menghapus semua preset" dan harus bertahan; hanya kunci yang hilang yang memicu preset bawaan — biaya: `beranda.js`/`pengaturan.js` perlu state kosong yang benar-benar tampil.
 - Ruling: `CACHE` di `sw.js` diturunkan dari hash isi `ASSETS` lewat `tools/bump-cache.js`, bukan diketik manual — biaya: satu langkah tambahan sebelum unggah.
@@ -26,23 +26,23 @@ Mode: eksekusi inline. Berhenti kapan saja, lanjut dari baris terakhir.
 - [x] css/style.css — token sendiri, tanpa Tailwind, 168 kelas, tanpa border 1px dekoratif.
 - [x] js/app.js — data + UI + tanggal + periode + privasi; logika murni bebas DOM.
 - [x] js/navigation.js — nav pill + FAB + registrasi SW + toast versi baru.
-- [x] index.html — hero "Hari ini", batas harian, Jajan Cepat, Bocor Halus, transaksi terakhir.
+- [x] index.html — hero sisa saldo (3 kolom saldo awal/masuk/keluar), batas harian, Jajan Cepat, Bocor Halus, transaksi terakhir.
 - [x] tambah.html — satu layar, nominal 0, chip +5rb/+10rb/+50rb, tanggal opsional.
 - [x] riwayat.html — filter pill, filter kategori, grup tanggal, sheet edit, hapus + urungkan.
 - [x] analitik.html — periode hari ini/7 hari/bulan, bar chart CSS, Bocor Halus, per kategori.
-- [x] pengaturan.html — privasi, batas harian, Jajan Cepat, rekap, cadangan, reset, kartu pasang.
+- [x] pengaturan.html — privasi, saldo awal, batas harian, Jajan Cepat, rekap, cadangan, reset, kartu pasang.
 - [x] manifest.json + sw.js + README.md — SW mem-precache 24 aset, `CACHE` = `catat-uang-59376ceb`.
 - [x] hapus js/storage.js — sudah tidak ada di `app/js`.
-- [x] tes logika murni (Node) — `tests/logic.test.js`, 26 lolos.
+- [x] tes logika murni (Node) — `tests/logic.test.js`, 28 lolos.
 - [x] verifikasi akhir — lihat bagian Verifikasi di bawah.
 
 ## Verifikasi akhir (4 Des 2026)
 
 | Pemeriksaan | Perintah | Hasil |
 |---|---|---|
-| Logika murni | `node tests/logic.test.js` | 26 lolos, 0 gagal |
+| Logika murni | `node tests/logic.test.js` | 28 lolos, 0 gagal |
 | Struktur halaman + aset | `node tests/ui-audit.test.js` | 18 lolos, 0 gagal |
-| Kontras token warna | `node tools/check-contrast.js` | 32 lolos, 0 gagal |
+| Kontras token warna | `node tools/check-contrast.js` | 34 lolos, 0 gagal |
 | Nama cache SW | `node tools/bump-cache.js --check` | mutakhir, 24 aset |
 
 Tes audit sudah diuji-negatif: menambah `getElementById('ghost-el')` dan
@@ -104,6 +104,30 @@ yang lebih menarik. Perubahan di `css/style.css`:
 
 Yang tidak terbukti dari pemeriksaan ini: perangkat asli, iOS Safari, Android
 Chrome, mode standalone hasil "Pasang", gestur sentuh, dan pembaca layar.
+
+## Hero = sisa saldo (5 Des 2026)
+
+User menunjuk angka besar di hero dan bilang itu seharusnya sisa uangnya: tambah
+203rb, lalu keluar 50rb, angkanya jadi 153rb. Sebelumnya angka itu `sumOut` hari
+ini, jadi selalu bertambah saat belanja.
+
+- `balanceOf(list, start)` di `app/js/app.js`: saldo awal + semua pemasukan −
+  semua pengeluaran. Tidak di-clamp, jadi bisa minus.
+- Setelan baru `startBalance` (default 0) di `DEFAULT_SETTINGS`, diisi lewat
+  bagian "Saldo awal" di halaman Data (`#start-input`). Tanpa ini, orang yang
+  sudah punya uang sebelum pakai aplikasi akan melihat saldo minus.
+- Hero: tag jadi "Sisa saldo", baris meta jadi "Hari ini keluar Rp X" + "Masuk
+  Rp Y", dan tiga kolom kecil (Saldo awal / Masuk / Keluar) memakai `.hero-split`
+  yang sebelumnya kelas mati. Kolom saldo awal disembunyikan kalau 0; seluruh
+  baris disembunyikan kalau belum ada catatan dan saldo awal 0.
+- Saldo minus: angka diberi awalan `-`, gradient teks jadi peach
+  (`#FFEDE6` → `#FFB69E`, 3:1 untuk teks 40px), dan sisi kanan meta menampilkan
+  tautan "Atur saldo awal" ke `pengaturan.html#saldo`.
+- Tes: `balanceOf is income minus spending across every date` (termasuk kasus
+  203rb − 50rb = 153rb) dan `saldo awal is added once and defaults to zero`.
+- Diuji di peramban: isi saldo awal 500.000 di Data, catat masuk 203.000 dan
+  keluar 50.000 lewat form, Beranda menampilkan **Rp 653.000** dengan tiga kolom
+  yang benar, 0 error konsol.
 
 ## Catatan
 

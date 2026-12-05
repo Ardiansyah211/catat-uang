@@ -7,7 +7,7 @@
    name changes with the content. `node tools/bump-cache.js --check` fails
    when the name is stale. */
 
-const CACHE = 'catat-uang-59376ceb';
+const CACHE = 'catat-uang-00f17541';
 
 const ASSETS = [
   './',

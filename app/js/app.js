@@ -39,7 +39,7 @@ const DEFAULT_QUICK = [
   { id: 'q4', name: 'Bensin',   icon: 'local_gas_station',  amount: 20000, cat: 'transport', tint: 'purple' }
 ];
 
-const DEFAULT_SETTINGS = { dailyLimit: 0, lastPeriod: '7d' };
+const DEFAULT_SETTINGS = { dailyLimit: 0, startBalance: 0, lastPeriod: '7d' };
 
 /* -------------------------------------------------------------- storage */
 
@@ -224,6 +224,14 @@ function catOf(type, catId) {
 
 function sumOut(list) { return list.filter(t => t.type === 'out').reduce((s, t) => s + t.amount, 0); }
 function sumIn(list) { return list.filter(t => t.type === 'in').reduce((s, t) => s + t.amount, 0); }
+
+/* Sisa uang: saldo awal + semua pemasukan - semua pengeluaran.
+   Ini yang ditampilkan besar di Beranda, bukan total jajan hari ini. */
+function balanceOf(list, start) {
+  return (Number(start) || 0) + sumIn(list) - sumOut(list);
+}
+
+function startBalance() { return Number(readSettings().startBalance) || 0; }
 
 function byCategory(list) {
   const map = new Map();

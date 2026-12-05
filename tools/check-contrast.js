@@ -57,6 +57,8 @@ const PAIRS = [
   ['#B4B4B4', '#122A22', 4.5, '--hero-ink di stop terang gradient hero'],
   ['#B4B4B4', '#15492E', 4.5, '--hero-ink di puncak glow hijau hero'],
   ['#FFFFFF', '#15492E', 4.5, 'angka hero di puncak glow'],
+  ['#4ADE80', '#122A22', 4.5, 'tautan saldo awal + total masuk di hero'],
+  ['#FFB69E', '#122A22', 3, 'angka hero saat saldo minus (teks 40px)'],
   ['#B4B4B4', '#22352F', 4.5, 'label "Masuk" di track seg kaca'],
   ['#E4E4E0', '#FFFFFF', 1, 'garis pemisah (dekoratif)'],
   ['#6B6B6B', '#FFFFFF', 3, 'ikon empty state']

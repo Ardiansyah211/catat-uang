@@ -89,12 +89,29 @@ function render() {
   const today = txInRange(tx, periodRange('today'));
   const spent = sumOut(today);
   const income = sumIn(today);
+  const saldo = balanceOf(tx, startBalance());
 
-  document.getElementById('hero-amount').textContent = money(spent);
+  const amountEl = document.getElementById('hero-amount');
+  amountEl.textContent = (saldo < 0 ? '-' : '') + money(Math.abs(saldo));
+  amountEl.classList.toggle('neg', saldo < 0);
+
   document.getElementById('hero-count').textContent = today.length === 0
-    ? 'Belum ada catatan'
-    : today.length + ' catatan hari ini';
-  document.getElementById('hero-in').textContent = income > 0 ? 'Masuk ' + money(income) : '';
+    ? 'Belum ada catatan hari ini'
+    : spent > 0 ? 'Hari ini keluar ' + money(spent) : 'Hari ini belum keluar';
+  const inEl = document.getElementById('hero-in');
+  if (income > 0) inEl.textContent = 'Masuk ' + money(income);
+  else if (saldo < 0 || tx.length === 0) {
+    inEl.innerHTML = '<a class="link-btn" href="pengaturan.html#saldo">Atur saldo awal</a>';
+  } else inEl.textContent = '';
+
+  const start = startBalance();
+  const splitEl = document.getElementById('hero-split');
+  splitEl.hidden = tx.length === 0 && start <= 0;
+  document.getElementById('hero-start-box').hidden = start <= 0;
+  splitEl.classList.toggle('three', start > 0);
+  document.getElementById('hero-total-start').textContent = money(start);
+  document.getElementById('hero-total-in').textContent = money(sumIn(tx));
+  document.getElementById('hero-total-out').textContent = money(sumOut(tx));
   document.getElementById('hero-date').textContent = fullDate(todayISO());
 
   renderLimit(spent);

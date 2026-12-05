@@ -234,6 +234,20 @@ t('sumOut/sumIn split by type', () => {
   eq(g('sumIn')(rows), 50000);
 });
 
+/* The big number on Beranda: income minus spending, all time. */
+t('balanceOf is income minus spending across every date', () => {
+  eq(g('balanceOf')(rows), -14000);
+  eq(g('balanceOf')([]), 0);
+  eq(g('balanceOf')([
+    { type: 'in',  amount: 203000, date: '2026-12-05' },
+    { type: 'out', amount: 50000,  date: '2026-12-05' }
+  ]), 153000, 'add 203rb then spend 50rb leaves 153rb');
+  eq(g('balanceOf')([
+    { type: 'in',  amount: 10000, date: '2026-12-05' },
+    { type: 'out', amount: 25000, date: '2026-12-05' }
+  ]), -15000, 'overspending goes negative, not clamped');
+});
+
 t('byCategory sums only expenses and sorts descending', () => {
   const cats = g('byCategory')(rows);
   eq(cats.length, 2);
@@ -330,6 +344,24 @@ t('clearAllData keeps Jajan Cepat presets and settings', () => {
   eq(g('readQuick()[0].name'), 'Kue');
   eq(g('readSettings().dailyLimit'), 20000);
   g('writeQuick')(g('DEFAULT_QUICK').map(q => Object.assign({}, q)));
+  g('writeSettings')({ dailyLimit: 0, lastPeriod: '7d' });
+  clearAll();
+});
+
+t('saldo awal is added once and defaults to zero', () => {
+  clearAll();
+  eq(g('readSettings().startBalance'), 0, 'default is 0');
+  eq(g('startBalance()'), 0);
+
+  g('writeSettings')(Object.assign(g('readSettings')(), { startBalance: 500000 }));
+  eq(g('startBalance()'), 500000);
+  eq(g('balanceOf')([
+    { type: 'in',  amount: 203000, date: '2026-12-05' },
+    { type: 'out', amount: 50000,  date: '2026-12-05' }
+  ], g('startBalance()')), 653000, 'start + income - spending');
+
+  g('writeSettings')(Object.assign(g('readSettings')(), { startBalance: 0 }));
+  eq(g('balanceOf')([{ type: 'out', amount: 20000, date: '2026-12-05' }], g('startBalance()')), -20000);
   g('writeSettings')({ dailyLimit: 0, lastPeriod: '7d' });
   clearAll();
 });

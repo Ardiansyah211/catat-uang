@@ -6,6 +6,7 @@ const privBtn = document.getElementById('priv-btn');
 const privIcon = document.getElementById('priv-icon');
 const privToggle = document.getElementById('priv-toggle');
 const limitInput = document.getElementById('limit-input');
+const startInput = document.getElementById('start-input');
 const quickList = document.getElementById('quick-list');
 const confirmBody = document.getElementById('confirm-body');
 const confirmActions = document.getElementById('confirm-actions');
@@ -45,6 +46,7 @@ function render() {
   const tx = readTx();
   document.getElementById('data-count').textContent = tx.length + ' catatan di perangkat';
   limitInput.value = String(Number(readSettings().dailyLimit) || 0);
+  startInput.value = String(startBalance());
   renderQuick();
   syncPriv();
 }
@@ -159,6 +161,16 @@ document.getElementById('quick-reset').addEventListener('click', () => {
 privBtn.addEventListener('click', () => setPrivate(!isPrivate()));
 privToggle.addEventListener('click', () => setPrivate(!isPrivate()));
 document.addEventListener('privacy-changed', render);
+
+/* ----------------------------------------------------------- saldo awal */
+
+startInput.addEventListener('change', () => {
+  const s = readSettings();
+  s.startBalance = Math.max(0, Number(startInput.value) || 0);
+  writeSettings(s);
+  startInput.value = String(s.startBalance);
+  showToast('Saldo awal ' + rp(s.startBalance));
+});
 
 /* ---------------------------------------------------------------- batas */
 
