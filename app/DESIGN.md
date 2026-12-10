@@ -74,6 +74,24 @@ angka hero, 20/700 judul halaman, 16/700 judul seksi, 15/600 baris, 13/500 isi,
 
 Label seksi memakai huruf normal, bukan huruf besar berjarak lebar.
 
+## Gerak
+
+Gerak dipakai untuk menjelaskan perubahan, bukan menghias. Tiga aturan:
+
+1. **Kalau angkanya berubah, angkanya bergerak.** Saldo tidak pernah melompat:
+   ia ber-tween 620ms dengan ease-out kubik, dari nilai lama ke nilai baru.
+2. **Perpindahan halaman terasa seperti perpindahan layar.** `@view-transition`
+   membuat konten naik 8px sambil memudar, dan nav diangkat ke layer sendiri
+   (`view-transition-name: nav`) supaya tidak ikut berkedip. Peramban yang tidak
+   mendukung cukup mengabaikannya — tidak ada fallback JS yang perlu dirawat.
+3. **Umpan balik sentuh harus instan.** Skala 0.97 pada `:active`, 8ms getar di
+   aksi yang mengubah data, dan sheet yang bisa ditarik turun dari handle.
+   Ambang tutup: 90px atau kecepatan 0.45px/ms.
+
+Durasi: 120ms untuk umpan balik, 240–620ms untuk perubahan state, tidak ada yang
+lebih lama dari 1,2s. Semua dimatikan di `prefers-reduced-motion: reduce`,
+termasuk pseudo-element view transition dan bar chart.
+
 ## Yang dilarang
 
 - Border 1px di setiap baris atau kartu.

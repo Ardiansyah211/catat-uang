@@ -130,6 +130,7 @@ document.getElementById('save-btn').addEventListener('click', () => {
     date: state.date,
     note: noteEl.value.trim()
   });
+  if (saved) tap();
   if (!saved) {
     showError('Gagal menyimpan. Penyimpanan penuh atau diblokir perangkat.');
     return;

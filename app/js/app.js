@@ -208,6 +208,14 @@ function setPrivate(v) {
 /* Single place every on-screen amount goes through. */
 function money(n) { return isPrivate() ? '••••' : rp(n); }
 
+/* 8ms of haptic on the taps that change data. Silently ignored where the
+   device or browser has no vibration motor. */
+function tap() {
+  try {
+    if (navigator && typeof navigator.vibrate === 'function') navigator.vibrate(8);
+  } catch (e) { /* not supported */ }
+}
+
 function amountLabel(t) {
   if (isPrivate()) return '••••';
   return (t.type === 'in' ? '+ ' : '- ') + rp(t.amount);
@@ -372,6 +380,53 @@ function closeSheet(id) {
 function closeAllSheets() {
   while (_sheetStack.length) closeSheet();
 }
+
+/* Drag the grab handle down to dismiss. Handle-only on purpose: dragging the
+   body would fight the sheet's own scrolling. Below the threshold the sheet
+   springs back through its normal CSS transition. */
+function enableSheetDrag(ov) {
+  const sheet = ov.querySelector('.sheet');
+  if (!sheet || sheet.dataset.dragReady) return;
+  sheet.dataset.dragReady = '1';
+
+  let startY = 0;
+  let dy = 0;
+  let t0 = 0;
+  let dragging = false;
+
+  sheet.addEventListener('pointerdown', e => {
+    if (!e.target.closest('.sheet-handle')) return;
+    dragging = true;
+    startY = e.clientY;
+    dy = 0;
+    t0 = performance.now();
+    sheet.style.transition = 'none';
+    if (sheet.setPointerCapture) sheet.setPointerCapture(e.pointerId);
+  });
+
+  sheet.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    dy = Math.max(0, e.clientY - startY);
+    sheet.style.transform = 'translateY(' + dy + 'px)';
+  });
+
+  const end = () => {
+    if (!dragging) return;
+    dragging = false;
+    const speed = dy / Math.max(1, performance.now() - t0);
+    sheet.style.transition = '';
+    sheet.style.transform = '';
+    if (dy > 90 || speed > 0.45) closeSheet(ov.id);
+  };
+
+  sheet.addEventListener('pointerup', end);
+  sheet.addEventListener('pointercancel', end);
+}
+
+Array.prototype.forEach.call(
+  document.querySelectorAll('.sheet-overlay'),
+  enableSheetDrag
+);
 
 function trapTab(e) {
   if (_sheetStack.length === 0 || e.key !== 'Tab') return;

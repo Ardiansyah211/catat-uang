@@ -84,6 +84,68 @@ function renderRecent() {
   host.innerHTML = all.slice(0, 5).map(t => txRowHTML(t, { showDate: true })).join('');
 }
 
+/* The balance ticks to its new value instead of jumping: money moving is the
+   one thing on this screen worth animating. */
+let _shownSaldo = null;
+let _saldoRAF = 0;
+
+function reducedMotion() {
+  return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
+function paintSaldo(saldo) {
+  const el = document.getElementById('hero-amount');
+  const sign = v => (v < 0 ? '-' : '') + money(Math.abs(v));
+
+  el.classList.toggle('neg', saldo < 0);
+
+  if (isPrivate()) {
+    cancelAnimationFrame(_saldoRAF);
+    _shownSaldo = null;
+    el.textContent = '••••';
+    return;
+  }
+
+  const from = _shownSaldo === null ? 0 : _shownSaldo;
+  _shownSaldo = saldo;
+
+  if (from === saldo || reducedMotion()) {
+    cancelAnimationFrame(_saldoRAF);
+    el.textContent = sign(saldo);
+    return;
+  }
+
+  cancelAnimationFrame(_saldoRAF);
+  const t0 = performance.now();
+  const dur = 620;
+  const step = now => {
+    const p = Math.min(1, (now - t0) / dur);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.textContent = sign(Math.round(from + (saldo - from) * e));
+    if (p < 1) _saldoRAF = requestAnimationFrame(step);
+  };
+  _saldoRAF = requestAnimationFrame(step);
+}
+
+/* Short-lived chip showing what just moved the balance. It takes over the
+   right slot of the meta row, then render() puts the normal text back. */
+let _deltaTimer = 0;
+let _deltaSeq = 0;
+
+function flashDelta(n) {
+  const el = document.getElementById('hero-in');
+  if (!el || isPrivate() || reducedMotion() || !n) return;
+  const seq = ++_deltaSeq;
+  el.innerHTML = '<span class="hero-delta' + (n > 0 ? ' in' : '') + '">' +
+    (n > 0 ? '+' : '-') + rp(Math.abs(n)) + '</span>';
+  clearTimeout(_deltaTimer);
+  _deltaTimer = setTimeout(() => {
+    if (seq !== _deltaSeq) return;
+    _deltaSeq++;
+    render();
+  }, 1250);
+}
+
 function render() {
   const tx = readTx();
   const today = txInRange(tx, periodRange('today'));
@@ -91,9 +153,7 @@ function render() {
   const income = sumIn(today);
   const saldo = balanceOf(tx, startBalance());
 
-  const amountEl = document.getElementById('hero-amount');
-  amountEl.textContent = (saldo < 0 ? '-' : '') + money(Math.abs(saldo));
-  amountEl.classList.toggle('neg', saldo < 0);
+  paintSaldo(saldo);
 
   document.getElementById('hero-count').textContent = today.length === 0
     ? 'Belum ada catatan hari ini'
@@ -139,9 +199,11 @@ document.getElementById('quick-row').addEventListener('click', e => {
     return;
   }
   render();
+  flashDelta(-q.amount);
+  tap();
   showToast(q.name + ' ' + rp(q.amount) + ' dicatat', 'ok', {
     label: 'Urungkan',
-    fn: () => { removeTx(saved.id); render(); }
+    fn: () => { removeTx(saved.id); render(); flashDelta(q.amount); }
   });
 });
 

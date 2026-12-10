@@ -129,6 +129,51 @@ ini, jadi selalu bertambah saat belanja.
   keluar 50.000 lewat form, Beranda menampilkan **Rp 653.000** dengan tiga kolom
   yang benar, 0 error konsol.
 
+## Motion pass (10 Des 2026)
+
+User menanyakan apakah aplikasi bisa dibuat jauh lebih baik, lalu memilih paket
+"motion pass". Sebelumnya: 12 `transition` di seluruh CSS, **0 `@keyframes`**, dan
+pindah halaman lewat `location.href` reload penuh — jadi aplikasi praktis tanpa
+gerak.
+
+- **Transisi halaman.** `@view-transition { navigation: auto }` + root fade/lift
+  8px, dan `.nav` diberi `view-transition-name: nav` supaya bar tidak berkedip
+  saat konten bertukar. Tanpa JS, tanpa fallback: peramban lama mengabaikan.
+- **Saldo ber-tween.** `paintSaldo()` di `beranda.js` menganimasikan nilai lama →
+  baru (620ms, ease-out kubik) lewat rAF; kunjungan pertama menghitung dari 0.
+  Dimatikan saat mode privasi atau `prefers-reduced-motion`.
+- **Chip delta.** `flashDelta()` meminjam slot kanan baris meta (bukan menumpuk
+  di atas angka — versi absolut menabrak angka 8 digit) lalu `render()`
+  mengembalikannya setelah 1,25s. `.hero-meta` diberi `min-height: 24px` supaya
+  tidak ada pergeseran tata letak saat chip muncul (diukur: 24px → 24px).
+- **Bar chart.** Garis diagonal dihapus (sisa terakhir tekstur hatch), batang jadi
+  solid `var(--ink)` / `var(--green)`, tumbuh `scaleY` 520ms dengan stagger 45ms
+  per batang lewat `--i` inline. Diberi `padding-top: 18px` supaya batang
+  tertinggi tidak menempel ke angka rata-rata.
+- **Sheet bisa ditarik.** `enableSheetDrag()` di `app.js`: drag hanya dari handle
+  (area sentuh diperlebar `::before`), tutup kalau > 90px atau > 0.45px/ms,
+  di bawah itu spring balik lewat transition CSS.
+- **Umpan balik sentuh.** `:active` scale untuk `.chip`, `.cat`, `.tx-row`, ikon
+  nav; `tap()` memanggil `navigator.vibrate(8)` pada Jajan Cepat dan simpan.
+- **Toast dipindah** ke `top: 76px` — sebelumnya menutupi judul halaman.
+
+Verifikasi di Chrome 158 headless (CDP), viewport 390x900 @2x:
+
+| Yang diperiksa | Hasil |
+|---|---|
+| Tween saldo | 56.394 → 112.374 → 153.000 (3 sampel) |
+| Chip delta | `-Rp 2.000` muncul, meta kembali ke "Masuk Rp 203.000" |
+| Pergeseran layout saat chip | 0px (tinggi meta 24 → 24, hero 405.6 → 405.6) |
+| Bar chart | `background-image: none`, `animation: bar-grow`, delay 0 / 45 / 90 / 135ms |
+| Sheet drag | terbuka → ditutup dengan drag 160px |
+| Nav setelah navigasi | tetap di top 820, tinggi 80 |
+| Error konsol | 0 |
+
+Batas yang jujur: transisi halaman hanya terverifikasi lewat `viewTransitionName`
+dan dukungan API, bukan tangkapan layar di tengah animasi — itu perlu mata di
+peramban sungguhan. Safari < 18 dan Firefox belum mendukung view transition, jadi
+di sana halaman kembali berkedip seperti sebelumnya (fungsional, tidak rusak).
+
 ## Catatan
 
 - Bug P0 yang wajib hilang: TypeError quick-log (`activeQuickItem` dipakai setelah di-null), reset yang menanam ulang data contoh, tanggal UTC, render `innerHTML` tanpa escape, `onclick` string interpolation, ekspor `encodeURI` yang terpotong `#`, modal yang bisa di-Tab walau tertutup. **Semua sudah tidak ada di kode saat ini**: quick-log tidak lagi menyimpan state antar-klik, `clearAllData()` hanya menghapus `K.tx` dan `K.demo`, semua tanggal lewat `toISO`/`parseISO` lokal, render memakai `esc()`, aksi memakai properti `onclick` bukan string, ekspor memakai `Blob` + `createObjectURL`, sheet tertutup `visibility:hidden` + `aria-hidden` sehingga keluar dari urutan Tab.

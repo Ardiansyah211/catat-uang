@@ -60,11 +60,12 @@ function renderChart(range, list) {
     return;
   }
 
-  const bars = buckets.map(b => {
+  const bars = buckets.map((b, i) => {
     const h = b.total > 0 ? Math.max(6, Math.round((b.total / max) * 100)) : 3;
     const isToday = period === 'today' || b.iso === today;
     return '<div class="chart-col">' +
-      '<div class="chart-bar' + (isToday ? ' today' : '') + '" style="height:' + h + '%"' +
+      '<div class="chart-bar' + (isToday ? ' today' : '') + '"' +
+      ' style="height:' + h + '%;--i:' + i + '"' +
       ' title="' + esc(money(b.total)) + '"></div>' +
       '<span class="chart-day">' + esc(b.label) + '</span>' +
     '</div>';

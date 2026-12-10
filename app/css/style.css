@@ -10,6 +10,8 @@
   --ink-2: #555555;
   --ink-3: #6B6B6B;
   --line: #E4E4E0;
+  /* bar index for the staggered chart entrance; set inline per bar */
+  --i: 0;
   /* Off state of a switch. --line is too close to white to read as a control
      (1.27:1); this sits at 3:1 against both the card and the white knob. */
   --track: #949490;
@@ -186,7 +188,7 @@ img { max-width: 100%; display: block; }
     background-image: linear-gradient(180deg, #FFEDE6 0%, #FFB69E 100%);
   }
 }
-.hero-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; font-size: 12px; color: var(--hero-ink); }
+.hero-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 24px; margin-top: 14px; font-size: 12px; color: var(--hero-ink); }
 .hero-split {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -371,6 +373,10 @@ select.input { appearance: none; background-image: none; }
   font-size: 10px; font-weight: 600; text-align: center;
 }
 .cat .tile { width: 34px; height: 34px; border-radius: 10px; }
+.chip, .cat, .tx-row, .nav-i { transition: transform 0.12s ease; }
+.chip:active, .cat:active, .tx-row:active { transform: scale(0.97); }
+.nav-i:active .material-symbols-outlined { transform: scale(0.88); }
+.nav-i .material-symbols-outlined { transition: transform 0.12s ease; }
 .cat.on { box-shadow: inset 0 0 0 2px var(--ink); color: var(--ink); }
 
 .row-card {
@@ -400,14 +406,18 @@ select.input { appearance: none; background-image: none; }
 
 /* ----------------------------------------------------------------- chart */
 
-.chart { display: flex; align-items: flex-end; gap: 8px; height: 132px; }
+.chart { display: flex; align-items: flex-end; gap: 8px; height: 132px; padding-top: 18px; }
 .chart-col { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; }
 .chart-bar {
   width: 100%; max-width: 30px; min-height: 4px;
   border-radius: 9px 9px 3px 3px;
-  background: repeating-linear-gradient(45deg, rgba(27, 27, 29, 0.8) 0 4px, rgba(27, 27, 29, 0.5) 4px 8px);
+  background: var(--ink);
+  transform-origin: bottom center;
+  animation: bar-grow 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
 }
-.chart-bar.today { background: repeating-linear-gradient(45deg, var(--green) 0 4px, var(--green-text) 4px 8px); }
+.chart-bar.today { background: var(--green); }
+@keyframes bar-grow { from { transform: scaleY(0); } }
 .chart-day { font-size: 10px; font-weight: 600; color: var(--ink-3); }
 .chart-note { margin-top: 10px; font-size: 12px; color: var(--ink-2); }
 
@@ -480,14 +490,20 @@ select.input { appearance: none; background-image: none; }
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .sheet-overlay.open .sheet { transform: translateY(0); }
-.sheet-handle { width: 36px; height: 4px; border-radius: var(--r-pill); background: var(--line); margin: -8px auto 16px; }
+.sheet-handle {
+  width: 36px; height: 4px; border-radius: var(--r-pill);
+  background: var(--line); margin: -8px auto 16px;
+  position: relative;
+}
+/* a 4px bar is not a thumb target: widen the hit area without moving the bar */
+.sheet-handle::before { content: ''; position: absolute; inset: -14px -60px; }
 .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
 .sheet-actions { display: flex; gap: 10px; margin-top: 20px; }
 
 /* ----------------------------------------------------------------- toast */
 
 .toast {
-  position: fixed; top: calc(16px + var(--safe-t)); left: 50%;
+  position: fixed; top: calc(76px + var(--safe-t)); left: 50%;
   z-index: 200;
   display: flex; align-items: center; gap: 8px;
   max-width: calc(100% - 32px);
@@ -560,6 +576,35 @@ select.input { appearance: none; background-image: none; }
 .hero a.link-btn { text-decoration: none; }
 .hero .faint { color: var(--hero-ink); }
 
+/* ---------------------------------------------------------------- motion */
+
+/* Cross-document view transitions: the page lifts in instead of flashing
+   white, and the nav bar is lifted into its own layer so it stays put while
+   the content underneath swaps. Browsers without support just ignore this. */
+@view-transition { navigation: auto; }
+.nav { view-transition-name: nav; }
+::view-transition-old(root) { animation: vt-out 150ms ease-out both; }
+::view-transition-new(root) { animation: vt-in 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* Delta chip: what just moved the balance. It borrows the meta slot on the
+   right so it never collides with a long number. */
+.hero-delta {
+  display: inline-block;
+  padding: 3px 9px; border-radius: var(--r-pill);
+  font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums;
+  background: rgba(255, 255, 255, 0.14); color: #FFFFFF;
+  animation: delta-float 1200ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.hero-delta.in { background: rgba(74, 222, 128, 0.18); color: #4ADE80; }
+@keyframes delta-float {
+  0%   { opacity: 0; transform: translateY(6px) scale(0.94); }
+  14%  { opacity: 1; transform: translateY(0) scale(1); }
+  64%  { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-8px) scale(0.98); }
+}
+
 /* ------------------------------------------------------------- utilities */
 
 .hidden { display: none !important; }
@@ -570,4 +615,7 @@ select.input { appearance: none; background-image: none; }
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+  .chart-bar { animation: none; }
+  .hero-delta { display: none; }
 }
