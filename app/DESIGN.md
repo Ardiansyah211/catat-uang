@@ -86,7 +86,14 @@ Gerak dipakai untuk menjelaskan perubahan, bukan menghias. Tiga aturan:
    mendukung cukup mengabaikannya — tidak ada fallback JS yang perlu dirawat.
 3. **Umpan balik sentuh harus instan.** Skala 0.97 pada `:active`, 8ms getar di
    aksi yang mengubah data, dan sheet yang bisa ditarik turun dari handle.
-   Ambang tutup: 90px atau kecepatan 0.45px/ms.
+   Ambang tutup: 90px atau kecepatan 0.45px/ms. Di bawah ambang, sheet kembali
+   lewat spring teredam kritis (bukan cubic-bezier) supaya terasa mengikuti
+   kecepatan lepas jari. Sengaja tanpa overshoot: sheet menempel di tepi bawah,
+   memantul ke atas akan membuka celah dan memperlihatkan halaman di baliknya.
+   Latar ikut meredup sebanding jarak tarik.
+
+Getar hanya untuk aksi yang **mengubah data** (Jajan Cepat, simpan). Navigasi
+dan filter tidak bergetar — getar di setiap ketukan jadi bising, bukan informasi.
 
 Durasi: 120ms untuk umpan balik, 240–620ms untuk perubahan state, tidak ada yang
 lebih lama dari 1,2s. Semua dimatikan di `prefers-reduced-motion: reduce`,

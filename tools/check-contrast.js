@@ -61,7 +61,8 @@ const PAIRS = [
   ['#FFB69E', '#122A22', 3, 'angka hero saat saldo minus (teks 40px)'],
   ['#B4B4B4', '#22352F', 4.5, 'label "Masuk" di track seg kaca'],
   ['#E4E4E0', '#FFFFFF', 1, 'garis pemisah (dekoratif)'],
-  ['#6B6B6B', '#FFFFFF', 3, 'ikon empty state']
+  ['#6B6B6B', '#FFFFFF', 3, 'ikon empty state'],
+  ['#6B6B6B', '#EFEFEC', 3, 'ikon di lingkaran empty state']
 ];
 
 let fail = 0;

@@ -72,7 +72,8 @@ function renderRecent() {
   const all = sortDesc(readTx());
   if (all.length === 0) {
     host.innerHTML = emptyHTML('receipt_long', 'Belum ada catatan',
-      'Tekan tombol hijau di bawah, atau pakai Jajan Cepat di atas.') +
+      'Mulai dari sini, atau ketuk Jajan Cepat di atas.',
+      '<a class="btn btn-sm empty-act" href="tambah.html">Catat pengeluaran</a>') +
       '<button type="button" class="btn btn-ghost mt3" id="demo-load">Muat data contoh</button>';
     document.getElementById('demo-load').onclick = () => {
       if (!loadDemo()) { showToast('Gagal memuat contoh', 'err'); return; }

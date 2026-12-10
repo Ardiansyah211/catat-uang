@@ -384,6 +384,34 @@ function closeAllSheets() {
 /* Drag the grab handle down to dismiss. Handle-only on purpose: dragging the
    body would fight the sheet's own scrolling. Below the threshold the sheet
    springs back through its normal CSS transition. */
+let _springRAF = 0;
+
+/* Critically damped spring: no overshoot, so the sheet never lifts off the
+   bottom edge and exposes the page behind it. k sets how quick it settles. */
+function springBack(sheet, from, v0) {
+  cancelAnimationFrame(_springRAF);
+  let x = from;
+  let v = v0;
+  let last = performance.now();
+  sheet.style.transition = 'none';
+  const k = 260;
+  const c = 2 * Math.sqrt(k);
+  const step = now => {
+    const dt = Math.min(0.032, Math.max(0.001, (now - last) / 1000));
+    last = now;
+    v += (-k * x - c * v) * dt;
+    x += v * dt;
+    if (x <= 0.4 && Math.abs(v) < 12) {
+      sheet.style.transform = '';
+      sheet.style.transition = '';
+      return;
+    }
+    sheet.style.transform = 'translateY(' + Math.max(0, x).toFixed(2) + 'px)';
+    _springRAF = requestAnimationFrame(step);
+  };
+  _springRAF = requestAnimationFrame(step);
+}
+
 function enableSheetDrag(ov) {
   const sheet = ov.querySelector('.sheet');
   if (!sheet || sheet.dataset.dragReady) return;
@@ -398,11 +426,13 @@ function enableSheetDrag(ov) {
     if (!e.target.closest('.sheet-handle')) return;
     /* Also stops the browser from starting a text selection on the way down. */
     e.preventDefault();
+    cancelAnimationFrame(_springRAF);
     dragging = true;
     startY = e.clientY;
     dy = 0;
     t0 = performance.now();
     sheet.style.transition = 'none';
+    ov.style.transition = 'none';
     /* Without this the drag highlights text on the way down. */
     document.body.style.userSelect = 'none';
     if (sheet.setPointerCapture) sheet.setPointerCapture(e.pointerId);
@@ -412,6 +442,7 @@ function enableSheetDrag(ov) {
     if (!dragging) return;
     dy = Math.max(0, e.clientY - startY);
     sheet.style.transform = 'translateY(' + dy + 'px)';
+    ov.style.opacity = String(Math.max(0.12, 1 - dy / 420));
     /* Belt and braces: some engines still highlight text under the cursor
        even with user-select: none during an active drag. */
     const sel = window.getSelection();
@@ -423,9 +454,18 @@ function enableSheetDrag(ov) {
     dragging = false;
     const speed = dy / Math.max(1, performance.now() - t0);
     document.body.style.userSelect = '';
-    sheet.style.transition = '';
-    sheet.style.transform = '';
-    if (dy > 90 || speed > 0.45) closeSheet(ov.id);
+    ov.style.transition = '';
+    ov.style.opacity = '';
+    if (dy > 90 || speed > 0.45) {
+      sheet.style.transition = '';
+      sheet.style.transform = '';
+      closeSheet(ov.id);
+    } else if (dy > 0) {
+      springBack(sheet, dy, speed * 1000);
+    } else {
+      sheet.style.transition = '';
+      sheet.style.transform = '';
+    }
   };
 
   sheet.addEventListener('pointerup', end);
@@ -485,11 +525,12 @@ function txRowHTML(t, opts) {
   '</button>';
 }
 
-function emptyHTML(icon, title, sub) {
+function emptyHTML(icon, title, sub, action) {
   return '<div class="empty">' +
-    '<span class="material-symbols-outlined">' + icon + '</span>' +
+    '<span class="empty-ic"><span class="material-symbols-outlined">' + icon + '</span></span>' +
     '<span class="empty-t">' + esc(title) + '</span>' +
     '<span class="empty-s">' + esc(sub) + '</span>' +
+    (action || '') +
   '</div>';
 }
 

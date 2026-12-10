@@ -160,6 +160,15 @@ gerak.
   `user-select: none`, `touch-action: none` di handle, `preventDefault()` di
   pointerdown, dan `removeAllRanges()` tiap pointermove.
 
+Susulan (menutup sisa daftar): **empty state** didesain ulang — ikon di
+lingkaran lembut 56px, judul 15px, deskripsi maksimal 28ch, dan slot aksi
+opsional (Beranda dapat tombol "Catat pengeluaran"). **Sheet** sekarang kembali
+lewat spring teredam kritis di `springBack()` (bukan cubic-bezier), jadi durasi
+ikut kecepatan lepas jari; overshoot sengaja dihindari karena sheet menempel di
+tepi bawah. Latar meredup sebanding jarak tarik (`opacity = 1 - dy/420`).
+Diukur: tarik 45px lalu lepas → translateY 17.36px pada 120ms, 0 pada 820ms,
+sheet tetap terbuka, latar kembali 1.
+
 Jebakan saat menguji: service worker menyajikan CSS/JS lama, sehingga tiga
 perbaikan pertama tampak tidak bekerja padahal belum terkirim ke halaman. Tes
 drag harus membatalkan registrasi SW dan menghapus cache dulu — kalau tidak,
