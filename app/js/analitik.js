@@ -51,8 +51,6 @@ function renderChart(range, list) {
   const max = Math.max.apply(null, buckets.map(b => b.total).concat([1]));
   const today = todayISO();
 
-  document.getElementById('chart-count').textContent = out.length + ' catatan';
-
   if (out.length === 0) {
     document.getElementById('chart-card').innerHTML =
       emptyHTML('bar_chart', 'Belum ada pengeluaran',
@@ -77,12 +75,12 @@ function renderChart(range, list) {
 
   document.getElementById('chart-card').innerHTML =
     '<div class="stat-head">' +
-      '<span class="stat-title"><span class="material-symbols-outlined ic-18">bar_chart</span>' + esc(range.label) + '</span>' +
+      '<span class="stat-title"><span class="material-symbols-outlined ic-18">bar_chart</span>Total keluar</span>' +
       '<span class="badge">' + out.length + ' catatan</span>' +
     '</div>' +
     '<div class="stat-main">' +
       '<span class="stat-big">' + money(total) + '</span>' +
-      '<span class="stat-side"><span class="stat-k">rata-rata</span>' +
+      '<span class="stat-side"><span class="stat-k">rata-rata / hari</span>' +
       '<span class="stat-v">' + money(total / dayCount) + '</span></span>' +
     '</div>' +
     '<div class="chart">' + bars + '</div>' +
@@ -103,7 +101,7 @@ function renderCats(list) {
     const share = total > 0 ? Math.round((r.total / total) * 100) : 0;
     return '<div class="stat">' +
       '<div class="row between gap2">' +
-        '<span class="row gap2"><span class="tile t-' + c.tint + '">' +
+        '<span class="row gap2"><span class="tile">' +
           '<span class="material-symbols-outlined ic-20">' + c.icon + '</span></span>' +
           '<span class="h3">' + esc(c.label) + '</span></span>' +
         '<span class="stat-v">' + money(r.total) + '</span>' +
@@ -119,6 +117,8 @@ function render() {
   const range = periodRange(period);
   const list = txInRange(readTx(), range);
   document.getElementById('range-label').textContent = range.label;
+  document.getElementById('sum-in').textContent = money(sumIn(list));
+  document.getElementById('sum-out').textContent = money(sumOut(list));
   renderChart(range, list);
   document.getElementById('bocor-slot').innerHTML = bocorCardHTML(list);
   renderCats(list);

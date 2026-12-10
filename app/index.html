@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#1B1B1D">
+  <meta name="theme-color" content="#0A0A0B">
   <meta name="description" content="Catat jajan harian. Offline, tanpa akun, data di perangkat.">
   <title>Beranda · Catat Uang</title>
   <link rel="manifest" href="manifest.json">
@@ -35,48 +35,68 @@
     </header>
 
     <main class="page">
-      <section class="hero" aria-labelledby="hero-tag">
-        <div class="row between">
-          <span class="hero-tag" id="hero-tag">Sisa saldo</span>
-          <span class="hero-tag" id="hero-date"></span>
+      <section class="bal" aria-labelledby="hero-tag">
+        <div class="bal-head">
+          <span class="bal-k" id="hero-tag">Sisa saldo</span>
+          <span class="bal-date" id="hero-date"></span>
         </div>
-        <div class="hero-amount" id="hero-amount">Rp 0</div>
-        <div class="hero-meta">
-          <span id="hero-count">Belum ada catatan</span>
+        <div class="bal-num">
+          <span class="cur" aria-hidden="true">Rp</span>
+          <span class="bal-v" id="hero-amount">0</span>
+        </div>
+        <div class="bal-meta">
+          <span id="hero-count">Belum ada catatan hari ini</span>
           <span id="hero-in"></span>
         </div>
 
-        <div class="hero-split" id="hero-split">
+        <div class="bal-split" id="hero-split">
           <div id="hero-start-box" hidden>
             <span class="k">Saldo awal</span>
-            <div class="v" id="hero-total-start">Rp 0</div>
+            <span class="v" id="hero-total-start">Rp 0</span>
           </div>
           <div>
             <span class="k">Masuk</span>
-            <div class="v in" id="hero-total-in">Rp 0</div>
+            <span class="v in" id="hero-total-in">Rp 0</span>
           </div>
           <div>
             <span class="k">Keluar</span>
-            <div class="v" id="hero-total-out">Rp 0</div>
+            <span class="v" id="hero-total-out">Rp 0</span>
           </div>
         </div>
 
-        <div id="limit-box" class="mt3">
-          <div class="bar-top">
-            <span>Batas harian</span>
-            <span class="num" id="limit-pct">0%</span>
-          </div>
-          <div class="bar on-dark"><i id="limit-bar" style="width:0%"></i></div>
-          <div class="bar-meta">
-            <span id="limit-note">Belum diatur</span>
-            <button type="button" class="link-btn" id="limit-set">Atur batas</button>
-          </div>
+        <div class="acts">
+          <a class="act" href="tambah.html">
+            <span class="act-ic"><span class="material-symbols-outlined ic-18">add</span></span>Catat
+          </a>
+          <a class="act" href="riwayat.html">
+            <span class="act-ic"><span class="material-symbols-outlined ic-18">receipt_long</span></span>Riwayat
+          </a>
+          <a class="act act-sq" href="analitik.html" aria-label="Buka analitik">
+            <span class="material-symbols-outlined ic-20">bar_chart</span>
+          </a>
         </div>
-
-        <div class="quick-row" id="quick-row"></div>
       </section>
 
+      <div class="limit" id="limit-box">
+        <div class="limit-head">
+          <span class="limit-k">Batas harian</span>
+          <span class="limit-pct" id="limit-pct"></span>
+        </div>
+        <div class="limit-num" id="limit-left">Rp 0</div>
+        <div class="limit-track"><i id="limit-bar" style="width:0%"></i></div>
+        <div class="limit-meta">
+          <span id="limit-note">Belum diatur</span>
+          <button type="button" class="link-btn" id="limit-set">Atur</button>
+        </div>
+      </div>
+
       <div id="demo-slot"></div>
+
+      <div class="sec-head">
+        <h2 class="h2">Jajan Cepat</h2>
+        <a class="sec-link" href="pengaturan.html#quick">Ubah<span class="material-symbols-outlined ic-16">chevron_right</span></a>
+      </div>
+      <div class="quick-row" id="quick-row"></div>
 
       <div class="sec-head">
         <h2 class="h2">Bocor Halus</h2>
@@ -84,11 +104,13 @@
       </div>
       <div id="bocor-slot"></div>
 
-      <div class="sec-head">
-        <h2 class="h2">Transaksi Terakhir</h2>
-        <a class="sec-link" href="riwayat.html">Lihat semua<span class="material-symbols-outlined ic-16">chevron_right</span></a>
+      <div class="tx-panel">
+        <div class="tx-panel-head">
+          <h2 class="h2">Transaksi terakhir</h2>
+          <a class="tx-panel-link" href="riwayat.html">Lihat semua</a>
+        </div>
+        <div id="recent-slot" class="tx-list"></div>
       </div>
-      <div id="recent-slot" class="tx-list"></div>
     </main>
   </div>
 

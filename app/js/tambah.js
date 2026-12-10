@@ -34,7 +34,7 @@ function renderCats() {
   catGrid.innerHTML = list.map(c =>
     '<button type="button" class="cat' + (c.id === state.cat ? ' on' : '') + '"' +
       ' data-cat="' + c.id + '" aria-pressed="' + (c.id === state.cat) + '">' +
-      '<span class="tile t-' + c.tint + '"><span class="material-symbols-outlined ic-18">' + c.icon + '</span></span>' +
+      '<span class="tile"><span class="material-symbols-outlined ic-18">' + c.icon + '</span></span>' +
       '<span>' + esc(c.label) + '</span>' +
     '</button>'
   ).join('');

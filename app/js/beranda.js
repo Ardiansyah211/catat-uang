@@ -48,19 +48,30 @@ function syncPrivBtn() {
 function renderLimit(spent) {
   const limit = Number(readSettings().dailyLimit) || 0;
   const box = document.getElementById('limit-box');
+  const left = document.getElementById('limit-left');
+  const pctEl = document.getElementById('limit-pct');
+  const bar = document.getElementById('limit-bar');
+  const note = document.getElementById('limit-note');
+
+  box.classList.toggle('off', limit <= 0);
+
   if (limit <= 0) {
-    document.getElementById('limit-pct').textContent = '';
-    document.getElementById('limit-note').textContent = 'Belum ada batas harian';
-    document.getElementById('limit-bar').style.width = '0%';
+    pctEl.textContent = '';
+    left.textContent = '';
+    bar.style.width = '0%';
+    note.textContent = 'Belum diatur';
     return;
   }
+
   const pct = Math.min(100, Math.round((spent / limit) * 100));
-  document.getElementById('limit-pct').textContent = pct + '%';
-  document.getElementById('limit-bar').style.width = pct + '%';
+  pctEl.textContent = pct + '%';
+  bar.style.width = pct + '%';
+
   const sisa = limit - spent;
-  document.getElementById('limit-note').textContent = sisa >= 0
-    ? 'Sisa ' + money(sisa) + ' dari ' + money(limit)
-    : 'Lewat ' + money(-sisa) + ' dari ' + money(limit);
+  left.textContent = (sisa < 0 ? '-' : '') + money(Math.abs(sisa));
+  note.textContent = sisa >= 0
+    ? 'Sisa hari ini dari ' + money(limit)
+    : 'Lewat dari batas ' + money(limit);
 }
 
 function renderQuick() {
@@ -128,7 +139,7 @@ function reducedMotion() {
 
 function paintSaldo(saldo) {
   const el = document.getElementById('hero-amount');
-  const sign = v => (v < 0 ? '-' : '') + money(Math.abs(v));
+  const sign = v => (v < 0 ? '-' : '') + rpNum(v);
 
   el.classList.toggle('neg', saldo < 0);
 

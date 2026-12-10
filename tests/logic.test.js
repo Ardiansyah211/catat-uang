@@ -302,17 +302,17 @@ t('fillDayTotals buckets expenses per day', () => {
 
 /* --------------------------------------------------------------- categories */
 
-t('every category has an icon and a known tint', () => {
-  const tints = ['green', 'orange', 'blue', 'purple'];
+t('every category has an icon and no colour field', () => {
   const all = g('CATEGORIES').concat(g('INCOME_CATEGORIES'));
   ok(all.length >= 12, 'enough categories');
   all.forEach(c => {
     ok(c.id && c.label && c.icon, 'fields on ' + JSON.stringify(c.id));
-    ok(tints.includes(c.tint), 'tint ' + c.tint + ' on ' + c.id);
     ok(/^[a-z_]+$/.test(c.icon), 'icon name ' + c.icon);
+    /* The dark redesign keeps every icon tile neutral; a leftover tint field
+       would be dead data pretending to be a feature. */
+    ok(!('tint' in c), 'unexpected tint on ' + c.id);
   });
 });
-
 t('catOf falls back instead of returning undefined', () => {
   eq(g('catOf("out", "tidak-ada")').id, 'lain');
   eq(g('catOf("in", "tidak-ada")').id, 'lain');

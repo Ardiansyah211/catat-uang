@@ -246,6 +246,67 @@ Jebakan yang terulang: service worker menyajikan `pengaturan.html` versi lama
 saat tes, sehingga isian nama tampak tidak ada. Tes sekarang memakai
 `Network.setBypassServiceWorker` + cache disabled.
 
+## Redesign gelap + lime (10 Des 2026)
+
+User mengirim referensi aplikasi fintech gelap (kartu lime, angka besar, panel
+putih, pill) dan minta tampilan diubah ke arah itu, dengan catatan eksplisit:
+"hindari AI slop". Jadi bukan sekadar mengganti warna — sistemnya dibangun ulang
+supaya tetap konsisten dan tidak jatuh ke trik generik.
+
+Arah yang dipilih: **kanvas hampir hitam, garis rambut 1px, satu aksen lime, satu
+panel putih**. Yang sengaja **tidak** dipakai: gradient (termasuk ungu/biru khas
+template), glassmorphism, emoji sebagai ikon, bayangan di semua kartu, dan warna
+kategori. Warna hanya untuk tiga arti: lime (aktif/uang masuk/aksi utama), putih
+(teks), merah (bahaya).
+
+Yang berubah:
+
+- **Token.** `--bg #0A0A0B`, `--surface #141416`, `--surface-2 #1C1C1F`,
+  `--ink #F3F3F0`, `--line #26262A`, `--lime #CDFB5B`. Token terang lama
+  (`--canvas`, `--green`, `--hero-*`, `--track`, `--shadow`) dihapus, bukan
+  ditimpa, supaya tidak ada sisa yang diam-diam masih dipakai.
+- **Beranda.** Kartu hero gradient diganti blok saldo tanpa kartu: `Rp` 19px abu
+  + angka 42px di kanvas. Tiga pill bergaris (Catat / Riwayat / Analitik),
+  kartu batas harian lime datar (sisa hari ini 26px + track 6px), Jajan Cepat
+  jadi empat kartu kecil, dan transaksi terakhir pindah ke **panel putih**.
+- **Panel putih membalik token.** `.tx-panel` menimpa `--ink`, `--ink-2`,
+  `--ink-3`, `--line`, `--surface-2`, `--pos` di dalam dirinya, jadi komponen
+  baris yang sama otomatis terbaca gelap-di-terang. Tidak ada satu pun kelas
+  "light" baru.
+- **Nav.** Bar gelap bergaris, tab aktif = lozenge lime di belakang ikon (label
+  tetap abu), tombol catat = kotak lime 44px. Lingkaran putih lama dihapus.
+- **Analitik.** Pill periode bergaris + aktif lime, total 30px, batang chart
+  `#6A6A74` (3,44:1 — ambang grafik bermakna) dan hari ini lime, plus dua tile
+  Masuk/Keluar. Judul kartu jadi "Total keluar" supaya tidak mengulang rentang
+  yang sudah ada di topbar dan pill.
+- **Tambah.** Nominal dan `Rp` sekarang satu baris dengan garis bawah
+  `:focus-within` — versi bertumpuk membuat "Rp" menggantung di atas angka.
+- **Toast pindah ke bawah** (92px di atas nav). Di atas, toast menutupi saldo —
+  satu-satunya angka yang orang mungkin sedang tunggu berubah.
+- **Tile kategori netral.** Field `tint` dihapus dari data kategori, preset, dan
+  semua template; tesnya sekarang memastikan `tint` tidak muncul lagi. Empat
+  pastel di kanvas hitam adalah bising, bukan informasi.
+- **Kontras dihitung ulang.** `tools/check-contrast.js` ditulis ulang untuk
+  palet baru: 25 pasang, semua lolos. Tiga yang menentukan: `--ink-3` 5,30:1 di
+  kartu, teks di atas lime 16,53:1, teks panel putih 19,28:1.
+
+Verifikasi Chrome 158 headless (CDP), 390x900 @2x, lima halaman:
+
+| Yang diperiksa | Hasil |
+|---|---|
+| Saldo 7 digit (9.999.999) | muat satu baris, tidak ada overflow horizontal |
+| Nama 25 karakter | sapaan 15px, satu baris, tombol mata tidak terdorong |
+| Jajan Cepat diketuk | saldo ber-tween, chip `-Rp 2.000`, toast bawah 1 baris |
+| Mode privasi | saldo `••••`, sisa batas `••••` |
+| Panel putih kosong | empty state + "Catat pengeluaran" + "Muat data contoh" |
+| Chart 7 hari | 7 batang, hari ini lime, sisanya `#6A6A74` |
+| Grid kategori | 8 sel sama tinggi walau label dua baris |
+| Error konsol | 0 di semua halaman |
+
+Batas: palet gelap belum diuji di layar OLED nyata (hitam murni bisa terlihat
+"bolong" di beberapa panel), dan `backdrop-filter` topbar diabaikan Safari lama
+(topbar jadi solid — masih terbaca).
+
 ## Catatan
 
 - Bug P0 yang wajib hilang: TypeError quick-log (`activeQuickItem` dipakai setelah di-null), reset yang menanam ulang data contoh, tanggal UTC, render `innerHTML` tanpa escape, `onclick` string interpolation, ekspor `encodeURI` yang terpotong `#`, modal yang bisa di-Tab walau tertutup. **Semua sudah tidak ada di kode saat ini**: quick-log tidak lagi menyimpan state antar-klik, `clearAllData()` hanya menghapus `K.tx` dan `K.demo`, semua tanggal lewat `toISO`/`parseISO` lokal, render memakai `esc()`, aksi memakai properti `onclick` bukan string, ekspor memakai `Blob` + `createObjectURL`, sheet tertutup `visibility:hidden` + `aria-hidden` sehingga keluar dari urutan Tab.

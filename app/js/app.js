@@ -15,28 +15,28 @@ const K = {
 };
 
 const CATEGORIES = [
-  { id: 'makan',     label: 'Makan & Minuman', icon: 'restaurant',        tint: 'green'  },
-  { id: 'transport', label: 'Transport',       icon: 'directions_bike',   tint: 'blue'   },
-  { id: 'belanja',   label: 'Belanja',         icon: 'shopping_bag',      tint: 'purple' },
-  { id: 'hiburan',   label: 'Hiburan',         icon: 'movie',             tint: 'orange' },
-  { id: 'pulsa',     label: 'Pulsa & Data',    icon: 'phone_iphone',      tint: 'blue'   },
-  { id: 'kesehatan', label: 'Kesehatan',       icon: 'health_and_safety', tint: 'green'  },
-  { id: 'tagihan',   label: 'Tagihan',         icon: 'savings',           tint: 'purple' },
-  { id: 'lain',      label: 'Lainnya',         icon: 'redeem',            tint: 'orange' }
+  { id: 'makan',     label: 'Makan & Minuman', icon: 'restaurant' },
+  { id: 'transport', label: 'Transport',       icon: 'directions_bike' },
+  { id: 'belanja',   label: 'Belanja',         icon: 'shopping_bag' },
+  { id: 'hiburan',   label: 'Hiburan',         icon: 'movie' },
+  { id: 'pulsa',     label: 'Pulsa & Data',    icon: 'phone_iphone' },
+  { id: 'kesehatan', label: 'Kesehatan',       icon: 'health_and_safety' },
+  { id: 'tagihan',   label: 'Tagihan',         icon: 'savings' },
+  { id: 'lain',      label: 'Lainnya',         icon: 'redeem' }
 ];
 
 const INCOME_CATEGORIES = [
-  { id: 'jajan',    label: 'Uang Jajan', icon: 'south_west', tint: 'green'  },
-  { id: 'freelance',label: 'Freelance',  icon: 'laptop_mac',  tint: 'blue'   },
-  { id: 'bonus',    label: 'Bonus',      icon: 'redeem',      tint: 'orange' },
-  { id: 'lain',     label: 'Lainnya',    icon: 'add_circle',  tint: 'purple' }
+  { id: 'jajan',    label: 'Uang Jajan', icon: 'south_west' },
+  { id: 'freelance',label: 'Freelance',  icon: 'laptop_mac' },
+  { id: 'bonus',    label: 'Bonus',      icon: 'redeem' },
+  { id: 'lain',     label: 'Lainnya',    icon: 'add_circle' }
 ];
 
 const DEFAULT_QUICK = [
-  { id: 'q1', name: 'Parkir',   icon: 'local_parking',      amount: 2000,  cat: 'transport', tint: 'blue'   },
-  { id: 'q2', name: 'Kopi',     icon: 'local_cafe',         amount: 5000,  cat: 'makan',     tint: 'green'  },
-  { id: 'q3', name: 'Gorengan', icon: 'fastfood',           amount: 10000, cat: 'makan',     tint: 'orange' },
-  { id: 'q4', name: 'Bensin',   icon: 'local_gas_station',  amount: 20000, cat: 'transport', tint: 'purple' }
+  { id: 'q1', name: 'Parkir',   icon: 'local_parking',      amount: 2000,  cat: 'transport' },
+  { id: 'q2', name: 'Kopi',     icon: 'local_cafe',         amount: 5000,  cat: 'makan' },
+  { id: 'q3', name: 'Gorengan', icon: 'fastfood',           amount: 10000, cat: 'makan' },
+  { id: 'q4', name: 'Bensin',   icon: 'local_gas_station',  amount: 20000, cat: 'transport' }
 ];
 
 const DEFAULT_SETTINGS = { dailyLimit: 0, startBalance: 0, lastPeriod: '7d', name: '' };
@@ -197,6 +197,10 @@ function sortDesc(list) {
 const _nf = new Intl.NumberFormat('id-ID');
 
 function rp(n) { return 'Rp ' + _nf.format(Math.round(Math.abs(n))); }
+
+/* Digits only, no "Rp": the balance block prints the prefix itself, small and
+   grey, so the number can be set 42px without dragging a label along. */
+function rpNum(n) { return _nf.format(Math.round(Math.abs(n))); }
 
 function isPrivate() { return lsGet(K.priv, false) === true; }
 
@@ -557,7 +561,7 @@ function txRowHTML(t, opts) {
   if (t.note && t.note.trim()) subBits.push(c.label);
   if (subBits.length === 0) subBits.push(c.label);
   return '<button type="button" class="tx" data-tx="' + esc(t.id) + '">' +
-    '<span class="tile t-' + c.tint + '"><span class="material-symbols-outlined ic-20">' + c.icon + '</span></span>' +
+    '<span class="tile"><span class="material-symbols-outlined ic-20">' + c.icon + '</span></span>' +
     '<span class="tx-body">' +
       '<span class="tx-t">' + esc(title) + '</span>' +
       '<span class="tx-s">' + esc(subBits.join(' · ')) + '</span>' +

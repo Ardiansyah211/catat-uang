@@ -82,7 +82,7 @@ function editCatGrid() {
   return '<div class="grid4" id="e-cat">' + list.map(c =>
     '<button type="button" class="cat' + (c.id === editing.cat ? ' on' : '') + '"' +
       ' data-cat="' + c.id + '" aria-pressed="' + (c.id === editing.cat) + '">' +
-      '<span class="tile t-' + c.tint + '"><span class="material-symbols-outlined ic-18">' + c.icon + '</span></span>' +
+      '<span class="tile"><span class="material-symbols-outlined ic-18">' + c.icon + '</span></span>' +
       '<span>' + esc(c.label) + '</span>' +
     '</button>').join('') + '</div>';
 }
@@ -208,11 +208,11 @@ document.getElementById('filter-row').addEventListener('click', e => {
 
 function openCatSheet() {
   const host = document.getElementById('cat-list');
-  const items = [{ id: '', label: 'Semua kategori', icon: 'receipt_long', tint: 'green' }]
+  const items = [{ id: '', label: 'Semua kategori', icon: 'receipt_long' }]
     .concat(CATEGORIES.map(c => Object.assign({}, c)));
   host.innerHTML = items.map(c =>
     '<button type="button" class="tx" data-pick="' + c.id + '">' +
-      '<span class="tile t-' + c.tint + '"><span class="material-symbols-outlined ic-20">' + c.icon + '</span></span>' +
+      '<span class="tile"><span class="material-symbols-outlined ic-20">' + c.icon + '</span></span>' +
       '<span class="tx-body"><span class="tx-t">' + esc(c.label) + '</span></span>' +
       ((filter.cat || '') === c.id ? '<span class="material-symbols-outlined ic-20">check_circle</span>' : '') +
     '</button>').join('');

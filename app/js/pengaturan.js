@@ -101,7 +101,7 @@ function renderQuick() {
     const c = catOf('out', q.cat);
     return '<div class="kv">' +
       '<span class="row gap2 grow">' +
-        '<span class="tile t-' + (q.tint || c.tint) + '">' +
+        '<span class="tile">' +
           '<span class="material-symbols-outlined ic-20">' + esc(q.icon || c.icon) + '</span></span>' +
         '<span class="grow"><span class="kv-k">' + esc(q.name) + '</span>' +
         '<span class="kv-s">' + (isPrivate() ? '••••' : rp(q.amount)) + ' · ' + esc(c.label) + '</span></span>' +
@@ -154,7 +154,7 @@ document.getElementById('quick-save').addEventListener('click', () => {
     const i = quick.findIndex(q => q.id === qEditing.id);
     if (i >= 0) quick[i] = Object.assign({}, quick[i], { name, amount, cat });
   } else {
-    quick.push({ id: 'q' + Date.now().toString(36), name, amount, cat, icon: c.icon, tint: c.tint });
+    quick.push({ id: 'q' + Date.now().toString(36), name, amount, cat, icon: c.icon });
   }
   if (!writeQuick(quick)) { showToast('Gagal menyimpan', 'err'); return; }
   closeSheet('quick-sheet');
