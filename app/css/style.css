@@ -438,7 +438,7 @@ select.input { appearance: none; background-image: none; }
 }
 .empty-ic .material-symbols-outlined { font-size: 26px; color: inherit; }
 .empty-t { font-size: 15px; font-weight: 700; margin-top: 2px; }
-.empty-s { font-size: 13px; line-height: 1.5; color: var(--ink-2); max-width: 28ch; }
+.empty-s { font-size: 13px; line-height: 1.5; color: var(--ink-2); max-width: 34ch; text-wrap: pretty; }
 .empty-act { margin-top: 14px; }
 
 .banner {
