@@ -39,7 +39,7 @@ const DEFAULT_QUICK = [
   { id: 'q4', name: 'Bensin',   icon: 'local_gas_station',  amount: 20000, cat: 'transport', tint: 'purple' }
 ];
 
-const DEFAULT_SETTINGS = { dailyLimit: 0, startBalance: 0, lastPeriod: '7d' };
+const DEFAULT_SETTINGS = { dailyLimit: 0, startBalance: 0, lastPeriod: '7d', name: '' };
 
 /* -------------------------------------------------------------- storage */
 
@@ -240,6 +240,50 @@ function balanceOf(list, start) {
 }
 
 function startBalance() { return Number(readSettings().startBalance) || 0; }
+
+/* ------------------------------------------------------------------ nama */
+/* Satu nama panggilan untuk sapaan Beranda. Disimpan di settings, jadi ikut
+   terbawa di cadangan JSON tanpa perubahan format. */
+
+/* Satu baris, tanpa spasi ganda. Nama panjang dipotong di batas kata supaya
+   tidak pernah tersisa "Ardiansyah Saputra W". */
+const NAME_MAX = 24;
+
+function cleanName(v) {
+  const s = String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+  if (s.length <= NAME_MAX) return s;
+  const cut = s.slice(0, NAME_MAX);
+  const space = cut.lastIndexOf(' ');
+  return (space >= 6 ? cut.slice(0, space) : cut).trim();
+}
+
+function userName() { return cleanName(readSettings().name); }
+
+function nameInitial(name) {
+  const n = cleanName(name);
+  return n ? n.charAt(0).toUpperCase() : '';
+}
+
+/* Sapaan ikut jam perangkat, bukan jam server: aplikasi ini offline. */
+const GREETINGS = [
+  { from: 4,  word: 'Pagi'  },
+  { from: 11, word: 'Siang' },
+  { from: 15, word: 'Sore'  },
+  { from: 19, word: 'Malam' }
+];
+
+function greetingWord(hour) {
+  const h = ((Math.floor(Number(hour)) || 0) % 24 + 24) % 24;
+  let word = 'Malam';
+  for (const g of GREETINGS) if (h >= g.from) word = g.word;
+  return word;
+}
+
+/* "Pagi, Ardiansyah!" tanpa nama jadi "Halo!" supaya kalimatnya tetap utuh. */
+function greetingText(hour, name) {
+  const n = cleanName(name);
+  return (n ? greetingWord(hour) + ', ' + n : 'Halo') + '!';
+}
 
 function byCategory(list) {
   const map = new Map();

@@ -366,6 +366,62 @@ t('saldo awal is added once and defaults to zero', () => {
   clearAll();
 });
 
+/* ------------------------------------------------------------- sapaan nama */
+
+t('cleanName trims, collapses spaces, and cuts at a word boundary', () => {
+  eq(g('cleanName')('  Ardiansyah  '), 'Ardiansyah');
+  eq(g('cleanName')('Ardiansyah   Saputra'), 'Ardiansyah Saputra');
+  eq(g('cleanName')('   '), '', 'whitespace only is no name');
+  eq(g('cleanName')(null), '');
+  eq(g('cleanName')(undefined), '');
+  eq(g('cleanName')(42), '42', 'numbers are stringified, not thrown');
+  eq(g('cleanName')('a'.repeat(40)).length, 24, 'capped at 24 chars');
+  eq(g('cleanName')('Ardiansyah Saputra Wijaya'), 'Ardiansyah Saputra',
+    'never leaves a half word behind');
+  eq(g('cleanName')('Ardiansyah\tSaputra'), 'Ardiansyah Saputra', 'tabs count as space');
+});
+
+t('nameInitial takes the first letter, uppercase', () => {
+  eq(g('nameInitial')('ardiansyah'), 'A');
+  eq(g('nameInitial')('  budi santoso'), 'B');
+  eq(g('nameInitial')(''), '');
+  eq(g('nameInitial')(null), '');
+});
+
+t('greetingWord follows the clock, with no gap at any hour', () => {
+  eq(g('greetingWord')(0), 'Malam');
+  eq(g('greetingWord')(3), 'Malam');
+  eq(g('greetingWord')(4), 'Pagi');
+  eq(g('greetingWord')(10), 'Pagi');
+  eq(g('greetingWord')(11), 'Siang');
+  eq(g('greetingWord')(14), 'Siang');
+  eq(g('greetingWord')(15), 'Sore');
+  eq(g('greetingWord')(18), 'Sore');
+  eq(g('greetingWord')(19), 'Malam');
+  eq(g('greetingWord')(23), 'Malam');
+  eq(g('greetingWord')(24), 'Malam', '24 wraps to 0');
+  eq(g('greetingWord')('bukan angka'), 'Malam', 'garbage falls back, no throw');
+  for (let h = 0; h < 24; h++) ok(g('greetingWord')(h), 'hour ' + h + ' has a word');
+});
+
+t('greetingText keeps the sentence whole without a name', () => {
+  eq(g('greetingText')(8, 'Ardiansyah'), 'Pagi, Ardiansyah!');
+  eq(g('greetingText')(13, 'Ardiansyah'), 'Siang, Ardiansyah!');
+  eq(g('greetingText')(8, '  '), 'Halo!', 'no name, no dangling comma');
+  eq(g('greetingText')(8, null), 'Halo!');
+  eq(g('greetingText')(8, 'Ardiansyah   Saputra'), 'Pagi, Ardiansyah Saputra!', 'cleaned');
+});
+
+t('userName reads back what settings stored, and defaults to empty', () => {
+  clearAll();
+  eq(g('userName()'), '', 'fresh install has no name');
+  g('writeSettings')(Object.assign(g('readSettings')(), { name: '  Ardiansyah ' }));
+  eq(g('userName()'), 'Ardiansyah');
+  eq(g('readSettings().name'), '  Ardiansyah ', 'raw value kept, display cleaned');
+  g('writeSettings')({ dailyLimit: 0, lastPeriod: '7d' });
+  clearAll();
+});
+
 /* ------------------------------------------------------------------- report */
 
 console.log('\n' + pass + ' lolos, ' + fail + ' gagal');

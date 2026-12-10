@@ -62,7 +62,9 @@ const PAIRS = [
   ['#B4B4B4', '#22352F', 4.5, 'label "Masuk" di track seg kaca'],
   ['#E4E4E0', '#FFFFFF', 1, 'garis pemisah (dekoratif)'],
   ['#6B6B6B', '#FFFFFF', 3, 'ikon empty state'],
-  ['#6B6B6B', '#EFEFEC', 3, 'ikon di lingkaran empty state']
+  ['#6B6B6B', '#EFEFEC', 3, 'ikon di lingkaran empty state'],
+  ['#06251A', '#22C55E', 4.5, 'inisial avatar: stop tergelap gradient'],
+  ['#06251A', '#B6F5CE', 4.5, 'inisial avatar: stop terang gradient']
 ];
 
 let fail = 0;

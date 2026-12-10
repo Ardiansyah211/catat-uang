@@ -191,6 +191,61 @@ dan dukungan API, bukan tangkapan layar di tengah animasi — itu perlu mata di
 peramban sungguhan. Safari < 18 dan Firefox belum mendukung view transition, jadi
 di sana halaman kembali berkedip seperti sebelumnya (fungsional, tidak rusak).
 
+## Sapaan nama di Beranda (10 Des 2026)
+
+User minta Beranda punya sapaan ke pemilik aplikasi seperti referensi aplikasi
+fintech ("Hello, Ardiansyah!") plus emoji. Sebelumnya topbar hanya berisi judul
+"Catat Uang" + tanggal.
+
+- **Data.** `settings.name` (default `''`), ikut di cadangan JSON tanpa mengubah
+  format. `cleanName()` merapikan spasi dan memotong di **batas kata** maks 24
+  karakter — potongan keras 20 menghasilkan "Ardiansyah Saputra W" yang terlihat
+  seperti bug.
+- **Sapaan ikut jam perangkat:** Pagi 4–10, Siang 11–14, Sore 15–18, Malam
+  19–3. Aplikasi offline, jadi tidak ada jam server; `greetingWord()` diuji untuk
+  ke-24 jam supaya tidak ada lubang di pergantian jam.
+- **Topbar Beranda** jadi avatar gradient hijau berisi inisial + "Pagi,
+  Ardiansyah! 👋" (19/800) + tanggal 13px. Tinggi topbar tetap 75px, jadi tidak
+  ada konten yang bergeser. Seluruh baris adalah tautan ke `pengaturan.html#nama`.
+- **Tanpa nama** → "Halo!" dan baris kedua "Ketuk untuk isi nama", avatar "?".
+  Layar pertama tetap utuh, bukan sapaan setengah jadi.
+- **Nama panjang.** Emoji adalah flex item terpisah dari teks, jadi elipsis
+  memotong nama tanpa memakan 👋 (versi pertama menaruh emoji di dalam span yang
+  dipotong: hasilnya "Ardiansyah Saputra! …"). Nama > 20 karakter turun ke 15px.
+  Diukur: "Malam, Ardiansyah Saputra! 👋" muat penuh, tombol mata tetap di
+  kanan 370px, tidak ada overflow horizontal.
+- **Halaman Data** dapat seksi "Nama kamu" (sebelum Privasi) dengan isian +
+  preview langsung memakai komponen yang sama, jadi keputusan "kepanjangan atau
+  tidak" diambil sebelum kembali ke Beranda. `#nama` dan `#batas` sama-sama
+  deep link; `.sec-head[id] { scroll-margin-top: 84px }` supaya tidak mendarat di
+  bawah topbar sticky.
+- **Gerak.** `greet-wave`: dua lambaian 1,5s saat halaman dibuka, lalu diam
+  (sapaan yang melambai terus jadi gelisah). Dimatikan oleh
+  `prefers-reduced-motion`.
+- **bfcache.** Kembali dari Data tidak menjalankan skrip lagi, jadi
+  `pageshow` → `render()` kalau `persisted`.
+
+Verifikasi Chrome 158 headless (CDP), 390x900 @2x:
+
+| Yang diperiksa | Hasil |
+|---|---|
+| Sapaan bernama | "Malam, Ardiansyah! 👋", avatar "A", sub "Kamis, 10 Desember" |
+| Nama panjang 25 karakter | disimpan "Ardiansyah Saputra", sapaan muat satu baris |
+| Tanpa nama | "Halo! 👋", avatar "?", sub "Ketuk untuk isi nama" |
+| Simpan di Data | `settings.name = "Ardiansyah"`, toast "Halo, Ardiansyah!" |
+| Kembali ke Beranda | sapaan ikut berubah |
+| Mode privasi | uang jadi ••••, nama tetap (yang disembunyikan hanya nominal) |
+| `prefers-reduced-motion` | durasi animasi emoji 1e-05s |
+| Error konsol | 0 |
+
+Batas: sapaan memakai jam perangkat, jadi jam perangkat yang salah menghasilkan
+"Pagi" di malam hari — itu konsekuensi offline yang dipilih. Emoji dirender font
+emoji sistem, jadi bentuknya beda antar platform (Android/Windows/iOS).
+
+Jebakan yang terulang: service worker menyajikan `pengaturan.html` versi lama
+saat tes, sehingga isian nama tampak tidak ada. Tes sekarang memakai
+`Network.setBypassServiceWorker` + cache disabled.
+
 ## Catatan
 
 - Bug P0 yang wajib hilang: TypeError quick-log (`activeQuickItem` dipakai setelah di-null), reset yang menanam ulang data contoh, tanggal UTC, render `innerHTML` tanpa escape, `onclick` string interpolation, ekspor `encodeURI` yang terpotong `#`, modal yang bisa di-Tab walau tertutup. **Semua sudah tidak ada di kode saat ini**: quick-log tidak lagi menyimpan state antar-klik, `clearAllData()` hanya menghapus `K.tx` dan `K.demo`, semua tanggal lewat `toISO`/`parseISO` lokal, render memakai `esc()`, aksi memakai properti `onclick` bukan string, ekspor memakai `Blob` + `createObjectURL`, sheet tertutup `visibility:hidden` + `aria-hidden` sehingga keluar dari urutan Tab.

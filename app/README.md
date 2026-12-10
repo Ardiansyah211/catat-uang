@@ -42,6 +42,9 @@ tools/check-contrast.js Pemeriksa kontras token warna
 
 ## Fitur
 
+- **Sapaan bernama**: Beranda menyapa dengan namamu dan emoji, ikut jam
+  perangkat (Pagi/Siang/Sore/Malam). Nama diisi di menu Data; kalau kosong,
+  sapaan jadi "Halo!".
 - **Sisa saldo**: angka besar di Beranda adalah uang yang masih kamu pegang —
   saldo awal + semua pemasukan − semua pengeluaran. Tambah 203rb lalu keluar
   50rb, angkanya jadi 153rb. Saldo awal diatur di menu Data.
@@ -66,7 +69,7 @@ Kunci `localStorage`:
 |---|---|
 | `catat_uang_tx_v2` | daftar transaksi |
 | `catat_uang_quick_v2` | preset Jajan Cepat |
-| `catat_uang_settings_v2` | batas harian, periode terakhir |
+| `catat_uang_settings_v2` | nama, saldo awal, batas harian, periode terakhir |
 | `catat_uang_demo_v2` | penanda data contoh |
 | `catat_uang_private_v2` | sakelar privasi |
 

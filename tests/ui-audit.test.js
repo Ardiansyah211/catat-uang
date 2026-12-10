@@ -200,7 +200,9 @@ t('every local href and src in the pages exists', () => {
   for (const page of htmlFiles) {
     const html = read(page);
     const refs = Array.from(html.matchAll(/(?:href|src)="([^"]+)"/g), m => m[1])
-      .filter(r => !/^(https?:|data:|#|mailto:)/.test(r));
+      .filter(r => !/^(https?:|data:|#|mailto:)/.test(r))
+      /* A deep link (pengaturan.html#nama) still points at that file. */
+      .map(r => r.replace(/#.*$/, ''));
     for (const ref of refs) {
       ok(exists(ref), page + ' references missing file ' + ref);
     }

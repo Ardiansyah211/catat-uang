@@ -102,8 +102,63 @@ img { max-width: 100%; display: block; }
   -webkit-backdrop-filter: blur(10px);
   padding: calc(14px + var(--safe-t)) 20px 10px;
 }
-.topbar-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.topbar-in { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .topbar-actions { display: flex; align-items: center; gap: 6px; }
+
+/* Sapaan: avatar + "Pagi, Ardiansyah! 👋" menggantikan judul aplikasi di
+   Beranda. Seluruh baris adalah tautan ke isian nama, jadi sapaan sekaligus
+   jalan pintas untuk mengubahnya. */
+.greet {
+  display: flex; align-items: center; gap: 11px;
+  min-width: 0; padding: 4px 6px 4px 4px; margin-left: -4px;
+  border-radius: 16px;
+  transition: background 0.14s ease;
+}
+.greet:active { background: rgba(27, 27, 29, 0.06); }
+.greet-txt { min-width: 0; }
+.avatar {
+  flex: 0 0 auto;
+  width: 42px; height: 42px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 17px; font-weight: 800; letter-spacing: -0.01em;
+  color: #06251A;
+  background: linear-gradient(150deg, #B6F5CE 0%, #4ADE80 52%, #22C55E 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.60),
+    0 6px 14px -8px rgba(22, 163, 74, 0.75);
+}
+/* The name truncates, the wave never does: they are separate flex items. */
+.greet-t-row { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.greet-t {
+  display: block; min-width: 0; font-size: 19px; font-weight: 800;
+  letter-spacing: -0.025em; line-height: 1.25;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+/* Long name: one size down keeps the whole greeting on one line. */
+.greet-t.sm { font-size: 15px; letter-spacing: -0.01em; }
+.greet-emoji {
+  flex: 0 0 auto;
+  display: inline-block;
+  transform-origin: 72% 82%;
+  animation: greet-wave 1.5s ease-in-out 0.35s 2 both;
+}
+@keyframes greet-wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10% { transform: rotate(15deg); }
+  20% { transform: rotate(-7deg); }
+  30% { transform: rotate(13deg); }
+  40% { transform: rotate(-5deg); }
+  50% { transform: rotate(9deg); }
+}
+
+/* Same pieces on a white card, one size down: the preview on Data. */
+.greet-preview {
+  display: flex; align-items: center; gap: 11px;
+  margin-top: 18px; padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.greet-preview .avatar { width: 38px; height: 38px; font-size: 15px; }
+.greet-preview .greet-t { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
 
 .page { padding: 6px 20px 108px; }
 
@@ -207,6 +262,8 @@ img { max-width: 100%; display: block; }
 /* --------------------------------------------------------------- sections */
 
 .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 22px 0 10px; }
+/* Deep links (#nama, #batas) must not land under the sticky topbar. */
+.sec-head[id] { scroll-margin-top: 84px; }
 .sec-link {
   display: inline-flex; align-items: center; gap: 2px;
   min-height: 44px; padding: 0 4px; margin-right: -4px;

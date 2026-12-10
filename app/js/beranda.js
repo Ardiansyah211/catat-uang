@@ -6,6 +6,38 @@
 const _privBtn = document.getElementById('priv-btn');
 const _privIcon = document.getElementById('priv-icon');
 
+/* Sapaan + nama di topbar. Tanggal jadi baris kedua; kalau nama belum diisi,
+   baris kedua itu berubah jadi ajakan mengisi nama. */
+const DATE_LABEL = new Intl.DateTimeFormat('id-ID', {
+  weekday: 'long', day: 'numeric', month: 'long'
+}).format(new Date());
+
+function renderGreeting() {
+  const name = userName();
+  const line = document.getElementById('greet-line');
+  const av = document.getElementById('avatar');
+  const greet = document.getElementById('greet');
+  const text = greetingText(new Date().getHours(), name);
+
+  if (line.dataset.text !== text) {
+    line.dataset.text = text;
+    /* Text only: the wave emoji is a sibling, so the ellipsis never eats it. */
+    line.textContent = text;
+    /* A long name drops a size instead of running into the eye button. */
+    line.classList.toggle('sm', text.length > 20);
+  }
+  if (av.dataset.name !== name) {
+    av.dataset.name = name;
+    av.textContent = nameInitial(name) || '?';
+  }
+  document.getElementById('date-label').textContent =
+    name ? DATE_LABEL : 'Ketuk untuk isi nama';
+
+  greet.setAttribute('aria-label',
+    name ? 'Sapaan untuk ' + name + '. Ketuk untuk ubah nama.'
+         : 'Ketuk untuk isi nama panggilan.');
+}
+
 function syncPrivBtn() {
   const on = isPrivate();
   _privBtn.setAttribute('aria-pressed', String(on));
@@ -154,6 +186,7 @@ function render() {
   const income = sumIn(today);
   const saldo = balanceOf(tx, startBalance());
 
+  renderGreeting();
   paintSaldo(saldo);
 
   document.getElementById('hero-count').textContent = today.length === 0
@@ -183,11 +216,12 @@ function render() {
   syncPrivBtn();
 }
 
-document.getElementById('date-label').textContent =
-  new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
-
 _privBtn.addEventListener('click', () => setPrivate(!isPrivate()));
 document.addEventListener('privacy-changed', render);
+
+/* Coming back from Data through the bfcache would otherwise keep the old
+   greeting, because no script runs again. */
+window.addEventListener('pageshow', e => { if (e.persisted) render(); });
 
 document.getElementById('quick-row').addEventListener('click', e => {
   const btn = e.target.closest('[data-quick]');

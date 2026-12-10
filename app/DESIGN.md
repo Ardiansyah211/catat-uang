@@ -33,7 +33,7 @@ nada dan ruang, bukan garis.
 | Radius | kartu 24, tile 20, chip 12, pill 9999, lingkaran 50% |
 | Bayangan | `0 1px 2px rgba(27,27,29,.05)` dan `0 8px 24px rgba(27,27,29,.10)` |
 
-## Enam elemen tanda tangan
+## Tujuh elemen tanda tangan
 
 1. **Kartu hero emerald gelap** sebagai satu-satunya titik fokus. Bukan bidang
    rata: gradient dari `#122A22` ke `#0A0D0C` dengan satu sumber cahaya hijau di
@@ -56,6 +56,15 @@ nada dan ruang, bukan garis.
    baris penjelas. Dipakai di batas harian, Bocor Halus, dan analitik kategori.
 5. **Tile ikon kategori:** kotak putih membulat, satu ikon bertinta.
 6. **Bar chart bergaris** di Analitik. Murni CSS, tanpa library grafik.
+7. **Sapaan bernama di Beranda.** Avatar lingkaran gradient hijau (inisial nama)
+   + "Pagi, Ardiansyah! 👋" 19/800, tanggal di baris kedua. Sapaan mengikuti jam
+   perangkat (Pagi 4–10, Siang 11–14, Sore 15–18, Malam 19–3) karena aplikasi ini
+   offline: tidak ada jam server yang bisa dipercaya. Nama kosong → "Halo!" dan
+   baris kedua berubah jadi ajakan mengisi nama, jadi layar pertama tidak pernah
+   terasa setengah jadi. Seluruh baris adalah tautan ke isian nama di Data —
+   sapaan sekaligus jalan pintas mengubahnya. Emoji ombak adalah elemen
+   terpisah dari teks, sehingga nama panjang terpotong elipsis tanpa memakan
+   emoji; nama > 20 karakter turun ke 15px supaya tetap satu baris.
 
 ## Aturan peran warna
 
@@ -98,6 +107,10 @@ dan filter tidak bergetar — getar di setiap ketukan jadi bising, bukan informa
 Durasi: 120ms untuk umpan balik, 240–620ms untuk perubahan state, tidak ada yang
 lebih lama dari 1,2s. Semua dimatikan di `prefers-reduced-motion: reduce`,
 termasuk pseudo-element view transition dan bar chart.
+
+Satu gerak yang sengaja hanya sekali: emoji 👋 di sapaan melambai dua kali
+(1,5s) saat Beranda dibuka, lalu diam. Sapaan yang melambai terus berubah dari
+ramah jadi gelisah.
 
 ## Yang dilarang
 

@@ -7,6 +7,7 @@ const privIcon = document.getElementById('priv-icon');
 const privToggle = document.getElementById('priv-toggle');
 const limitInput = document.getElementById('limit-input');
 const startInput = document.getElementById('start-input');
+const nameInput = document.getElementById('name-input');
 const quickList = document.getElementById('quick-list');
 const confirmBody = document.getElementById('confirm-body');
 const confirmActions = document.getElementById('confirm-actions');
@@ -47,9 +48,46 @@ function render() {
   document.getElementById('data-count').textContent = tx.length + ' catatan di perangkat';
   limitInput.value = String(Number(readSettings().dailyLimit) || 0);
   startInput.value = String(startBalance());
+  nameInput.value = userName();
+  renderNamePreview(nameInput.value);
   renderQuick();
   syncPriv();
 }
+
+/* ---------------------------------------------------------------- nama */
+
+/* Preview isi Beranda apa adanya, supaya keputusan "nama ini kelihatan
+   panjang atau tidak" diambil sebelum kembali ke Beranda. */
+function renderNamePreview(raw) {
+  const name = cleanName(raw);
+  const text = greetingText(new Date().getHours(), name);
+  document.getElementById('name-preview').innerHTML =
+    '<span class="avatar" aria-hidden="true">' + esc(nameInitial(name) || '?') + '</span>' +
+    '<span class="stack grow">' +
+      '<span class="greet-t-row">' +
+        '<span class="greet-t' + (text.length > 20 ? ' sm' : '') + '">' + esc(text) + '</span>' +
+        '<span class="greet-emoji" aria-hidden="true">👋</span>' +
+      '</span>' +
+      '<span class="faint">' +
+        (name ? 'Sapaan di Beranda' : 'Belum ada nama, Beranda menyapa “Halo!”') +
+      '</span>' +
+    '</span>';
+}
+
+function saveName() {
+  const s = readSettings();
+  s.name = cleanName(nameInput.value);
+  if (!writeSettings(s)) { showToast('Gagal menyimpan nama', 'err'); return; }
+  nameInput.value = s.name;
+  renderNamePreview(s.name);
+  showToast(s.name ? 'Halo, ' + s.name + '!' : 'Nama dikosongkan');
+}
+
+nameInput.addEventListener('input', () => renderNamePreview(nameInput.value));
+nameInput.addEventListener('change', saveName);
+nameInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); nameInput.blur(); }
+});
 
 /* -------------------------------------------------------- jajan cepat */
 
@@ -322,6 +360,10 @@ document.getElementById('reset-btn').addEventListener('click', () => {
 render();
 renderInstallCard();
 
-if (location.hash === '#batas') {
-  document.getElementById('batas').scrollIntoView({ block: 'start' });
+/* #nama and #batas both arrive as deep links from Beranda. */
+if (location.hash.length > 1) {
+  try {
+    const target = document.querySelector(location.hash);
+    if (target) target.scrollIntoView({ block: 'start' });
+  } catch (e) { /* malformed hash: stay at the top */ }
 }
