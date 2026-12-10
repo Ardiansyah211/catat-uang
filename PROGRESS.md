@@ -156,6 +156,14 @@ gerak.
 - **Umpan balik sentuh.** `:active` scale untuk `.chip`, `.cat`, `.tx-row`, ikon
   nav; `tap()` memanggil `navigator.vibrate(8)` pada Jajan Cepat dan simpan.
 - **Toast dipindah** ke `top: 76px` — sebelumnya menutupi judul halaman.
+- **Drag tidak lagi menyeleksi teks.** `.sheet` dan handle diberi
+  `user-select: none`, `touch-action: none` di handle, `preventDefault()` di
+  pointerdown, dan `removeAllRanges()` tiap pointermove.
+
+Jebakan saat menguji: service worker menyajikan CSS/JS lama, sehingga tiga
+perbaikan pertama tampak tidak bekerja padahal belum terkirim ke halaman. Tes
+drag harus membatalkan registrasi SW dan menghapus cache dulu — kalau tidak,
+yang diuji adalah versi sebelumnya.
 
 Verifikasi di Chrome 158 headless (CDP), viewport 390x900 @2x:
 

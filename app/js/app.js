@@ -396,11 +396,15 @@ function enableSheetDrag(ov) {
 
   sheet.addEventListener('pointerdown', e => {
     if (!e.target.closest('.sheet-handle')) return;
+    /* Also stops the browser from starting a text selection on the way down. */
+    e.preventDefault();
     dragging = true;
     startY = e.clientY;
     dy = 0;
     t0 = performance.now();
     sheet.style.transition = 'none';
+    /* Without this the drag highlights text on the way down. */
+    document.body.style.userSelect = 'none';
     if (sheet.setPointerCapture) sheet.setPointerCapture(e.pointerId);
   });
 
@@ -408,12 +412,17 @@ function enableSheetDrag(ov) {
     if (!dragging) return;
     dy = Math.max(0, e.clientY - startY);
     sheet.style.transform = 'translateY(' + dy + 'px)';
+    /* Belt and braces: some engines still highlight text under the cursor
+       even with user-select: none during an active drag. */
+    const sel = window.getSelection();
+    if (sel && !sel.isCollapsed) sel.removeAllRanges();
   });
 
   const end = () => {
     if (!dragging) return;
     dragging = false;
     const speed = dy / Math.max(1, performance.now() - t0);
+    document.body.style.userSelect = '';
     sheet.style.transition = '';
     sheet.style.transform = '';
     if (dy > 90 || speed > 0.45) closeSheet(ov.id);
