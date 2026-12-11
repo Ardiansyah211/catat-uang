@@ -5,7 +5,6 @@
 const privBtn = document.getElementById('priv-btn');
 const privIcon = document.getElementById('priv-icon');
 const privToggle = document.getElementById('priv-toggle');
-const limitInput = document.getElementById('limit-input');
 const startInput = document.getElementById('start-input');
 const nameInput = document.getElementById('name-input');
 const quickList = document.getElementById('quick-list');
@@ -46,7 +45,6 @@ function syncPriv() {
 function render() {
   const tx = readTx();
   document.getElementById('data-count').textContent = tx.length + ' catatan di perangkat';
-  limitInput.value = String(Number(readSettings().dailyLimit) || 0);
   startInput.value = String(startBalance());
   nameInput.value = userName();
   renderNamePreview(nameInput.value);
@@ -210,16 +208,6 @@ startInput.addEventListener('change', () => {
   showToast('Saldo awal ' + rp(s.startBalance));
 });
 
-/* ---------------------------------------------------------------- batas */
-
-limitInput.addEventListener('change', () => {
-  const s = readSettings();
-  s.dailyLimit = Math.max(0, Number(limitInput.value) || 0);
-  writeSettings(s);
-  limitInput.value = String(s.dailyLimit);
-  showToast(s.dailyLimit > 0 ? 'Batas harian ' + rp(s.dailyLimit) : 'Batas harian dimatikan');
-});
-
 /* ---------------------------------------------------------------- rekap */
 
 function buildRekap() {
@@ -360,7 +348,7 @@ document.getElementById('reset-btn').addEventListener('click', () => {
 render();
 renderInstallCard();
 
-/* #nama and #batas both arrive as deep links from Beranda. */
+/* #nama, #saldo and #quick arrive as deep links from Beranda. */
 if (location.hash.length > 1) {
   try {
     const target = document.querySelector(location.hash);

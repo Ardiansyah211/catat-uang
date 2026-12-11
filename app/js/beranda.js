@@ -1,7 +1,8 @@
 'use strict';
 
-/* Beranda: hero "Hari ini" + batas harian + Jajan Cepat, Bocor Halus,
-   transaksi terakhir. */
+/* Beranda: sapaan, sisa saldo, tiga jalan keluar, Jajan Cepat, dan tiga
+   transaksi terakhir. Sengaja tanpa widget analitik: layar ini untuk mencatat
+   dan melihat sekilas, bukan untuk membaca laporan. */
 
 const _privBtn = document.getElementById('priv-btn');
 const _privIcon = document.getElementById('priv-icon');
@@ -45,35 +46,6 @@ function syncPrivBtn() {
   _privIcon.textContent = on ? 'visibility_off' : 'visibility';
 }
 
-function renderLimit(spent) {
-  const limit = Number(readSettings().dailyLimit) || 0;
-  const box = document.getElementById('limit-box');
-  const left = document.getElementById('limit-left');
-  const pctEl = document.getElementById('limit-pct');
-  const bar = document.getElementById('limit-bar');
-  const note = document.getElementById('limit-note');
-
-  box.classList.toggle('off', limit <= 0);
-
-  if (limit <= 0) {
-    pctEl.textContent = '';
-    left.textContent = '';
-    bar.style.width = '0%';
-    note.textContent = 'Belum diatur';
-    return;
-  }
-
-  const pct = Math.min(100, Math.round((spent / limit) * 100));
-  pctEl.textContent = pct + '%';
-  bar.style.width = pct + '%';
-
-  const sisa = limit - spent;
-  left.textContent = (sisa < 0 ? '-' : '') + money(Math.abs(sisa));
-  note.textContent = sisa >= 0
-    ? 'Sisa hari ini dari ' + money(limit)
-    : 'Lewat dari batas ' + money(limit);
-}
-
 function renderQuick() {
   const host = document.getElementById('quick-row');
   const quick = readQuick().slice(0, 4);
@@ -105,11 +77,6 @@ function renderDemoBar() {
   };
 }
 
-function renderBocor() {
-  const host = document.getElementById('bocor-slot');
-  host.innerHTML = bocorCardHTML(txInRange(readTx(), periodRange('7d')));
-}
-
 function renderRecent() {
   const host = document.getElementById('recent-slot');
   const all = sortDesc(readTx());
@@ -125,7 +92,12 @@ function renderRecent() {
     };
     return;
   }
-  host.innerHTML = all.slice(0, 5).map(t => txRowHTML(t, { showDate: true })).join('');
+  const more = all.length - 3;
+  host.innerHTML = all.slice(0, 3).map(t => txRowHTML(t, { showDate: true })).join('') +
+    (more > 0
+      ? '<a class="tx-more" href="riwayat.html">' + more + ' catatan lagi' +
+        '<span class="material-symbols-outlined ic-16" aria-hidden="true">chevron_right</span></a>'
+      : '');
 }
 
 /* The balance ticks to its new value instead of jumping: money moving is the
@@ -219,10 +191,8 @@ function render() {
   document.getElementById('hero-total-out').textContent = money(sumOut(tx));
   document.getElementById('hero-date').textContent = fullDate(todayISO());
 
-  renderLimit(spent);
   renderQuick();
   renderDemoBar();
-  renderBocor();
   renderRecent();
   syncPrivBtn();
 }
@@ -251,10 +221,6 @@ document.getElementById('quick-row').addEventListener('click', e => {
     label: 'Urungkan',
     fn: () => { removeTx(saved.id); render(); flashDelta(q.amount); }
   });
-});
-
-document.getElementById('limit-set').addEventListener('click', () => {
-  location.href = 'pengaturan.html#batas';
 });
 
 document.addEventListener('click', e => {

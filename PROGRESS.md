@@ -216,8 +216,8 @@ fintech ("Hello, Ardiansyah!") plus emoji. Sebelumnya topbar hanya berisi judul
   kanan 370px, tidak ada overflow horizontal.
 - **Halaman Data** dapat seksi "Nama kamu" (sebelum Privasi) dengan isian +
   preview langsung memakai komponen yang sama, jadi keputusan "kepanjangan atau
-  tidak" diambil sebelum kembali ke Beranda. `#nama` dan `#batas` sama-sama
-  deep link; `.sec-head[id] { scroll-margin-top: 84px }` supaya tidak mendarat di
+  tidak" diambil sebelum kembali ke Beranda. `#nama`, `#saldo`, dan `#quick`
+  semuanya deep link; `.sec-head[id] { scroll-margin-top: 84px }` supaya tidak mendarat di
   bawah topbar sticky.
 - **Gerak.** `greet-wave`: dua lambaian 1,5s saat halaman dibuka, lalu diam
   (sapaan yang melambai terus jadi gelisah). Dimatikan oleh
@@ -306,6 +306,38 @@ Verifikasi Chrome 158 headless (CDP), 390x900 @2x, lima halaman:
 Batas: palet gelap belum diuji di layar OLED nyata (hitam murni bisa terlihat
 "bolong" di beberapa panel), dan `backdrop-filter` topbar diabaikan Safari lama
 (topbar jadi solid — masih terbaca).
+
+## Beranda dipangkas: batas harian & Bocor Halus dibuang (11 Des 2026)
+
+User: dua menu itu tidak terpakai ("menurut saya pribadi menu seperti itu tidak
+terpakai di saya"). Keduanya dihapus, bukan disembunyikan.
+
+- **Batas harian hilang total**: kartu lime di Beranda, seksi "Batas pengeluaran
+  per hari" di halaman Data, `settings.dailyLimit`, dan handler `change`-nya.
+  Alasan desain: widget yang harus diisi dulu sebelum berguna bukan widget yang
+  dipakai orang tiap hari. Kartu itu juga satu-satunya permukaan lime di Beranda,
+  jadi begitu hilang layarnya kehilangan titik fokus.
+- **Bocor Halus hilang dari Beranda dan Analitik.** `bocor()` tetap ada karena
+  tombol "Bagikan rekap" memakainya untuk baris "Terbesar: Makan (57%)".
+  `bocorCardHTML()` dihapus.
+- **Pengganti fokusnya: pill "Catat" terisi lime.** Tanpa kartu lime, Beranda
+  jadi rata abu semua. Satu-satunya aksi yang benar-benar dipakai di layar itu
+  adalah mencatat, jadi pill pertama yang dapat aksen. Tombol `+` di nav tetap
+  lime — warnanya sama karena aksinya sama, bukan dua aksen berbeda.
+- **Panel putih jadi mini history**: 3 baris (dulu 5) + baris "n catatan lagi"
+  kalau masih ada. Tanpa itu, memotong dari 5 ke 3 terlihat seperti bug.
+  Barisnya `#56565A` di putih (7,3:1).
+- **Tombol di dalam panel putih membalik jadi gelap**, bukan lime. Di layar
+  kosong ada tiga kandidat lime sekaligus (pill Catat, tombol empty state, `+`
+  nav); tiga objek lime berhenti jadi aksen dan mulai jadi hiasan.
+- **Efek samping yang bagus**: Beranda sekarang muat satu layar penuh 390×900
+  tanpa scroll (`scrollHeight` 900). Dua seksi yang dibuang itu memang yang
+  membuat layar pertama terasa panjang.
+
+Verifikasi: 33 tes logika, 18 audit UI, 26 pasang kontras — semua lolos.
+Diukur di Chromium 390×900 @2x: tinggi halaman 900 (tidak scroll), baris
+"2 catatan lagi" sejajar dengan chevron di kanan, 0 error konsol. Halaman Data
+tidak menyisakan judul atau kartu kosong bekas seksi batas harian.
 
 ## Catatan
 

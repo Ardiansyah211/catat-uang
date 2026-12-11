@@ -52,6 +52,7 @@ const PAIRS = [
   ['#6A6A74', '#141416', 3, 'batang chart (grafik bermakna)'],
   ['#CDFB5B', '#141416', 3, 'batang chart hari ini'],
   ['#F3F3F0', '#1C1C1F', 3, 'ikon di tile kategori'],
+  ['#56565A', '#FFFFFF', 4.5, 'baris "catatan lagi" di panel putih'],
   ['#26262A', '#0A0A0B', 1, 'garis pemisah (dekoratif)']
 ];
 

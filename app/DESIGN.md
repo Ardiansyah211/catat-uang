@@ -45,18 +45,19 @@ sekecil apa pun di aplikasi ini minimal 4,5:1; grafik minimal 3:1.
    menambah kotak yang harus dibaca sebelum angkanya. Pecahan (saldo awal /
    masuk / keluar) jadi satu baris tiga kolom di bawah garis rambut, supaya
    angka besar itu bisa diperiksa sendiri.
-2. **Satu permukaan lime per layar.** Di Beranda itu kartu batas harian: sisa
-   uang hari ini 26px, track gelap 6px, dan "Atur" bergaris bawah. Datar, tanpa
-   gradient — permukaan lime sudah berteriak, tidak perlu cahaya jatuh di
-   atasnya. Kalau batas belum diatur, kartunya menyusut: tidak ada bar kosong
-   yang pura-pura jadi progres.
+2. **Satu permukaan lime per layar, dan itu tombol catat.** Di Beranda: pill
+   "Catat" 46px berisi ikon `+`. Tidak ada kartu lime lagi — kartu batas harian
+   sudah dibuang bersama fiturnya, karena widget yang harus diatur dulu bukan
+   yang dipakai orang tiap hari. Tombol catat di nav tetap lime: warnanya sama
+   karena aksinya sama.
 3. **Panel putih untuk buku besar.** Satu-satunya permukaan terang di aplikasi,
    memuat transaksi terakhir. Di dalamnya token warna dibalik (`--ink`,
    `--line`, `--pos`), jadi komponen baris yang sama terbaca gelap-di-terang
    tanpa kelas baru.
 4. **Pill bergaris, bukan tombol besar.** Aksi di Beranda (Catat / Riwayat /
-   Analitik) adalah pill 46px bergaris rambut dengan ikon kecil. Tombol penuh
-   hanya untuk aksi utama layar itu (Simpan Catatan), dan selalu lime.
+   Analitik) adalah pill 46px bergaris rambut dengan ikon kecil. Yang pertama
+   terisi lime karena itulah aksi yang paling sering dipakai di layar itu.
+   Tombol penuh hanya untuk aksi utama halaman lain (Simpan Catatan).
 5. **Nav dengan lozenge lime.** Tab aktif ditandai lozenge lime di belakang
    ikon saja, labelnya tetap abu. Tombol catat di tengah kotak lime 44px.
 6. **Tile ikon netral.** Satu kotak `#1C1C1F` untuk semua kategori; bentuk ikon
@@ -75,7 +76,9 @@ sekecil apa pun di aplikasi ini minimal 4,5:1; grafik minimal 3:1.
 
 - **Lime = uang masuk, keadaan aktif, dan aksi utama.** Tidak ada arti lain.
 - **Putih `#F3F3F0` = teks.** Bukan tombol, bukan latar kartu.
-- **Panel putih = buku besar.** Hanya satu per layar (Beranda).
+- **Panel putih = buku besar.** Hanya satu per layar (Beranda), tiga baris
+  terakhir plus satu baris "n catatan lagi". Tombol di dalamnya membalik jadi
+  gelap, bukan lime: tiga objek lime di satu layar berhenti jadi aksen.
 - **Merah = bahaya dan saldo minus.** Tidak dipakai untuk "pengeluaran";
   pengeluaran cukup tanda minus.
 - Tidak ada aksen kedua. Biru/ungu/oranye sudah dihapus dari token maupun data
@@ -85,7 +88,7 @@ sekecil apa pun di aplikasi ini minimal 4,5:1; grafik minimal 3:1.
 
 Plus Jakarta Sans. Alasan: dirancang di Jakarta, cocok untuk Bahasa Indonesia,
 dan angkanya geometris terbuka sehingga nominal mudah dibaca. Skala: 42/700
-saldo, 30/700 total di kartu grafik, 26/700 sisa batas harian, 19/700 sapaan,
+saldo, 30/700 total di kartu grafik, 19/700 sapaan,
 18/700 judul halaman, 14/700 judul seksi, 13/600 baris, 12/500 isi, 11/600
 label. Semua nominal memakai `tabular-nums`.
 

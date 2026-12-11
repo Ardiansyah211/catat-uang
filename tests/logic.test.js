@@ -270,7 +270,6 @@ t('bocor of an empty period is safe', () => {
   eq(b.total, 0);
   eq(b.share, 0);
   eq(b.top, null);
-  ok(g('bocorCardHTML')([]).includes('Belum ada pengeluaran'), 'empty card shown');
 });
 
 t('txInRange filters by ISO string comparison', () => {
@@ -339,12 +338,12 @@ t('demo data loads only on an empty ledger and can be cleared twice', () => {
 t('clearAllData keeps Jajan Cepat presets and settings', () => {
   clearAll();
   g('writeQuick')([{ id: 'mine', name: 'Kue', amount: 2000, cat: 'makan' }]);
-  g('writeSettings')({ dailyLimit: 20000, lastPeriod: 'month' });
+  g('writeSettings')({ startBalance: 20000, lastPeriod: 'month' });
   g('clearAllData()');
   eq(g('readQuick()[0].name'), 'Kue');
-  eq(g('readSettings().dailyLimit'), 20000);
+  eq(g('readSettings().startBalance'), 20000);
   g('writeQuick')(g('DEFAULT_QUICK').map(q => Object.assign({}, q)));
-  g('writeSettings')({ dailyLimit: 0, lastPeriod: '7d' });
+  g('writeSettings')({ startBalance: 0, lastPeriod: '7d' });
   clearAll();
 });
 
@@ -362,7 +361,7 @@ t('saldo awal is added once and defaults to zero', () => {
 
   g('writeSettings')(Object.assign(g('readSettings')(), { startBalance: 0 }));
   eq(g('balanceOf')([{ type: 'out', amount: 20000, date: '2026-12-05' }], g('startBalance()')), -20000);
-  g('writeSettings')({ dailyLimit: 0, lastPeriod: '7d' });
+  g('writeSettings')({ startBalance: 0, lastPeriod: '7d' });
   clearAll();
 });
 
@@ -418,7 +417,7 @@ t('userName reads back what settings stored, and defaults to empty', () => {
   g('writeSettings')(Object.assign(g('readSettings')(), { name: '  Ardiansyah ' }));
   eq(g('userName()'), 'Ardiansyah');
   eq(g('readSettings().name'), '  Ardiansyah ', 'raw value kept, display cleaned');
-  g('writeSettings')({ dailyLimit: 0, lastPeriod: '7d' });
+  g('writeSettings')({ startBalance: 0, lastPeriod: '7d' });
   clearAll();
 });
 

@@ -23,6 +23,7 @@
   /* Secondary text on a lime surface: 7.9:1, where rgba() of --lime-ink
      would land at 5.4:1 and go muddy. */
   --on-lime-2: #3E4A15;
+  --lime-press: #BFF04A;
 
   --pos: var(--lime);
   --danger: #FF6B5A;
@@ -248,8 +249,8 @@ img { max-width: 100%; display: block; }
 
 /* --------------------------------------------------------------- actions */
 
-/* Three doors out of Beranda. Outlined on purpose: the lime surface belongs
-   to the daily limit card, so the pills stay monochrome. */
+/* Three doors out of Beranda. Only the first one carries the accent: one lime
+   object per screen, and it should be the thing you press. */
 .acts { display: flex; gap: 8px; margin-top: 18px; }
 .act {
   flex: 1; min-width: 0;
@@ -264,50 +265,17 @@ img { max-width: 100%; display: block; }
 .act:active { background: var(--surface-2); transform: scale(0.98); }
 .act-ic { display: grid; place-items: center; color: var(--ink-2); }
 .act-sq { flex: 0 0 46px; width: 46px; padding: 0; color: var(--ink-2); }
-
-/* ----------------------------------------------------------- daily limit */
-
-/* The one lime surface on Beranda. Flat, not a gradient: a lime card already
-   shouts, it does not need light falling across it. */
-.limit {
-  margin-top: 20px;
-  background: var(--lime);
-  color: var(--lime-ink);
-  border-radius: var(--r-card);
-  padding: 16px 18px 15px;
+.act-main {
+  background: var(--lime); color: var(--lime-ink);
+  box-shadow: none; font-weight: 700;
 }
-.limit-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.limit-k { font-size: 12px; font-weight: 600; color: var(--on-lime-2); }
-.limit-pct { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.limit-num {
-  font-size: 26px; font-weight: 700; letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums; margin-top: 6px;
-}
-.limit-track {
-  height: 6px; border-radius: var(--r-pill);
-  background: rgba(10, 10, 11, 0.16);
-  overflow: hidden; margin-top: 12px;
-}
-.limit-track > i {
-  display: block; height: 100%; border-radius: var(--r-pill);
-  background: var(--lime-ink);
-  transition: width 0.3s ease;
-}
-.limit-meta {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  margin-top: 10px; font-size: 12px; font-weight: 500; color: var(--on-lime-2);
-  font-variant-numeric: tabular-nums;
-}
-.limit .link-btn { color: var(--lime-ink); text-decoration: underline; text-underline-offset: 3px; }
-/* No limit set: no fake progress, no empty bar. */
-.limit.off .limit-num, .limit.off .limit-track, .limit.off .limit-pct { display: none; }
-.limit.off { padding-bottom: 12px; }
-.limit.off .limit-head { margin-bottom: 2px; }
+.act-main .act-ic { color: var(--lime-ink); }
+.act-main:active { background: var(--lime-press); }
 
 /* --------------------------------------------------------------- sections */
 
 .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 24px 0 10px; }
-/* Deep links (#nama, #batas) must not land under the sticky topbar. */
+/* Deep links (#nama, #saldo, #quick) must not land under the sticky topbar. */
 .sec-head[id] { scroll-margin-top: 84px; }
 .sec-link {
   display: inline-flex; align-items: center; gap: 2px;
@@ -399,6 +367,17 @@ img { max-width: 100%; display: block; }
 .tx-panel .tx:active { background: #F7F7F2; }
 .tx-panel .empty { background: transparent; box-shadow: none; padding: 18px 4px 20px; }
 .tx-panel .empty-ic { background: #F4F4EF; }
+/* The panel's own primary button inverts rather than turning lime: on an empty
+   Beranda the nav record button and the Catat pill are already lime, and a
+   third one stops being an accent. */
+.tx-panel .empty-act { background: #0A0A0B; color: #F3F3F0; }
+/* Mini history stops at three rows; this is the honest count of the rest. */
+.tx-more {
+  display: flex; align-items: center; gap: 4px;
+  border-top: 1px solid #E4E4DD; padding: 12px 2px 2px;
+  font-size: 12px; font-weight: 600; color: #56565A;
+}
+.tx-more .material-symbols-outlined { margin-left: auto; }
 
 /* ----------------------------------------------------------------- chips */
 

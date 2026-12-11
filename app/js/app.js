@@ -39,7 +39,7 @@ const DEFAULT_QUICK = [
   { id: 'q4', name: 'Bensin',   icon: 'local_gas_station',  amount: 20000, cat: 'transport' }
 ];
 
-const DEFAULT_SETTINGS = { dailyLimit: 0, startBalance: 0, lastPeriod: '7d', name: '' };
+const DEFAULT_SETTINGS = { startBalance: 0, lastPeriod: '7d', name: '' };
 
 /* -------------------------------------------------------------- storage */
 
@@ -308,32 +308,6 @@ function bocor(list) {
   const top = rows[0] || null;
   const share = total > 0 && top ? Math.round((top.total / total) * 100) : 0;
   return { total, top, share, count: out.length };
-}
-
-/* Shared card used by Beranda (7 days) and Analitik (selected period). */
-function bocorCardHTML(list) {
-  const b = bocor(list);
-  if (b.count === 0) {
-    return emptyHTML('lightbulb', 'Belum ada pengeluaran',
-      'Bocor Halus muncul setelah kamu mencatat pengeluaran.');
-  }
-  const cat = b.top ? catOf('out', b.top.cat) : null;
-  return '<div class="stat">' +
-    '<div class="stat-head">' +
-      '<span class="stat-title"><span class="material-symbols-outlined ic-18">lightbulb</span>Pengeluaran terbesar</span>' +
-      '<span class="badge">' + b.share + '%</span>' +
-    '</div>' +
-    '<div class="stat-main">' +
-      '<span class="stat-big">' + money(b.top.total) + '</span>' +
-      '<span class="stat-side"><span class="stat-k">porsi dari total</span>' +
-      '<span class="stat-v">' + money(b.total) + '</span></span>' +
-    '</div>' +
-    '<div class="bar"><i style="width:' + b.share + '%"></i></div>' +
-    '<div class="stat-note">' +
-      (cat ? '<b>' + esc(cat.label) + '</b> menyerap ' + b.share + '% dari pengeluaranmu' : 'Belum ada kategori') +
-      ' pada periode ini. Kalau bukan kebutuhan, periode berikutnya bisa dikurangi.' +
-    '</div>' +
-  '</div>';
 }
 
 function dayTotals(range) {

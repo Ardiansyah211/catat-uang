@@ -1,6 +1,6 @@
 'use strict';
 
-/* Analitik: pengganti periode, bar chart bergaris, Bocor Halus, per kategori. */
+/* Analitik: pengganti periode, bar chart, ringkasan masuk/keluar, per kategori. */
 
 const privBtn = document.getElementById('priv-btn');
 const privIcon = document.getElementById('priv-icon');
@@ -120,7 +120,6 @@ function render() {
   document.getElementById('sum-in').textContent = money(sumIn(list));
   document.getElementById('sum-out').textContent = money(sumOut(list));
   renderChart(range, list);
-  document.getElementById('bocor-slot').innerHTML = bocorCardHTML(list);
   renderCats(list);
   syncSeg();
   syncPriv();
